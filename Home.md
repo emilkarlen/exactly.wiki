@@ -12,7 +12,7 @@ Exactly is a Python 3 program, with no dependencies on external libraries.
 
 Exactly has been tested on Linux and OS X.
 
-(Most features work on Windows, but the Exactly's own test suite has not been completely ported to Windows.)
+(Most features work on Windows, but Exactly's own test suite has not been completely ported to Windows.)
 
 # TEST CASES
 
