@@ -212,32 +212,6 @@ Use `---help` and `help ITEM` to get help.
 See the `examples/` directory for examples.
 
 
-# BUILDING, TESTING, INSTALLING
-
-
-`exactly` is python program, and requires Python >= 3.4 (not tested on earlier version of Python 3).
-
-The "setuptools" python package must be installed in order to build and install in the normal way.
-
-    python3 setup.py build
-
-    sudo python3 setup.py install
-
-
-`exactly` can also be run directly from sources:
-
-    python3 src/main-program-executor-for-test.py
-
-
-To run `exactly`'s test suite:
-
-    python3 test/run-test-suite.py
-
-To run the test suite towards an installed program:
-
-    python3 test/run-test-suite-towards-installed-program.py
-
-
 # AUTHOR
 
 
