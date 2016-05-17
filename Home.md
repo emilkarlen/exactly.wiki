@@ -238,24 +238,6 @@ To run the test suite towards an installed program:
     python3 test/run-test-suite-towards-installed-program.py
 
 
-# DEVELOPMENT STATUS
-
-
-Current version is fully functional, but syntax of test cases and instructions may change.
-
-Comments are welcome!
-
-## TODO
-
-* integration of a test suite into other test suite tool
-* making it faster!
-* access to environment variables in the SUT command line and instructions
-* timeouts for the SUT and execution of external programs
-* suites: improve isolation of individual test cases
-* (maybe) control flow within phases (perhaps most useful in the "cleanup" phase)
-* ...
-
-
 # AUTHOR
 
 
