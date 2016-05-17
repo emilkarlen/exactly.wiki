@@ -10,6 +10,10 @@ Exactly has a [Reference manual](http://htmlpreview.github.io/?https://raw.githu
 
 Exactly is a Python 3 program, with no dependencies on external libraries.
 
+Exactly has been tested on Linux and OS X.
+
+(Most features work on Windows, but the Exactly's own test suite has not been completely ported to Windows.)
+
 # TEST CASES
 
 
