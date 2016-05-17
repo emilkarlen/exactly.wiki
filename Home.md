@@ -1,5 +1,9 @@
 Exactly tests a command line program by executing it in a temporary sandbox directory and inspecting its result.
 
+The test fixture and assertions are written using "instructions" that mimics the syntax of unix shell commands, with options and arguments.
+
+A test is organized into "phases", where each phase is a sequence of instructions, that behave a bit like a script.
+
 Supports individual test cases and test suites.
 
 Exactly has a [Reference manual](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html).
