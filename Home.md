@@ -45,9 +45,9 @@ If the file 'addressbook.case' contains this test case, then `exactly` can execu
 
 "PASS" means that the two assertions were satisfied.
 
-It also means is that the system under test - the `addressbook` program -
-is is found in the same directory as the test case file,
-and that it behaved as expected.
+This test assumes that
+* the system under test - the `addressbook` program - is is found in the same directory as the test case file
+* the file "an-address-book.txt" (that is referenced from the test case) is found in the same directory as the test case file
 
 
 The following test case displays a potpurri of functionality. (Beware that this test case does not make sense! -
