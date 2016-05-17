@@ -2,6 +2,7 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
 
 Supports individual test cases and test suites.
 
+[Reference manual](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
 
 # TEST CASES
 
