@@ -2,7 +2,7 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
 
 Supports individual test cases and test suites.
 
-[Reference manual](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
+Exactly has a [Reference manual](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html).
 
 # TEST CASES
 
@@ -181,7 +181,8 @@ Run a suite using `exactly suite mysuite.suite`
 # HELP
 
 
-The help system is fully functional, but some parts of the documentation are incomplete.
+Exactly has build in help for all concepts, and instructions.
+
 
 Use `---help` and `help ITEM` to get help.
 
@@ -191,6 +192,9 @@ Use `---help` and `help ITEM` to get help.
 
 `help htmldoc` generates a html file that is an introduction and reference to the program.
 
+(This html reference is found
+[here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
+.)
 
 # EXAMPLES
 
@@ -230,6 +234,16 @@ To run the test suite towards an installed program:
 Current version is fully functional, but syntax of test cases and instructions may change.
 
 Comments are welcome!
+
+## TODO
+
+* integration of a test suite into other test suite tool
+* making it faster!
+* access to environment variables in the SUT command line and instructions
+* timeouts for the SUT and execution of external programs
+* suites: improve isolation of individual test cases
+* (maybe) control flow within phases (perhaps most useful in the "cleanup" phase)
+* ...
 
 
 # AUTHOR
