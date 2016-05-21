@@ -164,30 +164,6 @@ If `--keep` is used, the sandbox directory will not be deleted, and its name wil
 This can be used to inspect the outcome of the "setup" phase, e.g.
 
 
-# TEST SUITES
-
-
-Tests can be grouped in suites:
-
-
-    [cases]
-
-    helloworld.case
-    *.case
-    **/*.case
-    
-
-    [suites]
-
-    subsuite.suite
-    *.suite
-    pkg/suite.suite
-    **/*.suite
-
-
-Run a suite using `exactly suite mysuite.suite`
-
-
 # HELP
 
 
@@ -205,6 +181,7 @@ Use `---help` and `help ITEM` to get help.
 (This html reference is found
 [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
 .)
+
 
 # EXAMPLES
 
