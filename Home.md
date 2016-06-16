@@ -6,13 +6,16 @@ A test is organized into "phases", where each phase is a sequence of instruction
 
 Supports individual test cases and test suites.
 
+Exactly has a built in help system.
+
 Exactly has a [Reference manual](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html).
 
 Exactly is a Python 3 program, with no dependencies on external libraries.
 
 Exactly has been tested on Linux and OS X.
 
-(Most features work on Windows, but Exactly's own test suite has not been completely ported to Windows.)
+Most, or all, features work on Windows, but Exactly's own test suite has not been completely ported to Windows.
+
 
 # TEST CASES
 
@@ -162,25 +165,6 @@ The test case is executed in the sandbox, as usual.
 If `--keep` is used, the sandbox directory will not be deleted, and its name will be printed. 
 
 This can be used to inspect the outcome of the "setup" phase, e.g.
-
-
-# HELP
-
-
-Exactly has build in help for all concepts, and instructions.
-
-
-Use `exactly --help` or `exactly help` to get brief help.
-
-`exactly help help` displays a summary of help options.
-
-`exactly help instructions` lists the instructions that are available in each "phase".
-
-`exactly help htmldoc` outputs html that is an introduction and reference to the program.
-
-(This html reference is found
-[here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
-.)
 
 
 # EXAMPLES
