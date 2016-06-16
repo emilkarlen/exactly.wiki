@@ -1,12 +1,18 @@
-Exactly is python program, and requires Python >= 3.4 (not tested on earlier version of Python 3).
+Exactly is written entirely in Python and does not require any external libraries.
 
-Exactly has no dependencies no external libraries (i.e. on libraries other than the Python 3 standard library.)
+Exactly requires Python >= 3.4 (not tested on earlier version of Python 3).
 
-The "setuptools" python package must be installed in order to build and install in the normal way.
+Use `pip` to install the latest version from PyPI:
 
-    python3 setup.py build
+    $ pip install exactly
 
-    sudo python3 setup.py install
+This installs the python library and the `exactly` executable.
+
+Use "setuptools" to install from sources:
+
+    $ python3 setup.py build
+
+    $ sudo python3 setup.py install
 
 
 `exactly` can also be run directly from sources:
