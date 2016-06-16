@@ -4,18 +4,18 @@ Here is a test case with a bash script:
 
     [act]
     
-    echo 'one
-    two
-    three'
+    echo 'sh
+    ash
+    bash'
     
     [assert]
     
     exitcode 0
     
     stdout <<EOF
-    one
-    two
-    three
+    sh
+    ash
+    bash
     EOF
 
 If 'my-bash-test.case' contains this test case `exactly` can run it:
