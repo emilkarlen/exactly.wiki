@@ -23,6 +23,32 @@ If 'my-bash-test.case' contains this test case `exactly` can run it:
     $ exactly --actor /bin/bash my-bash-test.case
 
 
+## Executing a script file in a sandbox directory
+
+
+Since the "act" phase is the default phase, a script source file is a valid test case, only it got no assertions.
+So, for example, a shell script 'my-script.sh' may be executed by `exactly`:
+
+    $ exactly --actor /bin/sh my-script.sh
+    PASS
+
+`exactly` will execute the script inside the temporary sandbox directory, as usual.
+So this is a way to eaily test run a script in a sandbox.
+
+The `PASS` outcome is not very useful though, since it will be the one and only outcome.
+ 
+It is more useful to use the `--act` option to skip the PASS/FAIL information, and instead output
+the output from the script:
+
+    $ exactly --actor /bin/sh --act my-script.sh
+    <output from script>
+
+Stdout, stderr and the exit code from `exactly` will be that of 'my-script.sh'. 
+
+
+## Setting the actor in a test suite
+
+
 The actor cannot be set in a test case, so you have to supply it on the command line.
 
 It is possible, though, to set it in a test suite:
@@ -41,6 +67,9 @@ It is possible, though, to set it in a test suite:
 Run it with:
 
     $ exactly suite my-bash.suite
+
+
+## Any language for which you have an interpreter can be used
 
 
 'hello.case' tests some Haskell:
@@ -68,7 +97,7 @@ Run it with:
     EOF
 
 
-Run with:
+We can run this if we have the Haskell interpreter 'runhaskell':
 
     $ exactly --actor /usr/bin/runhaskell hello.case
 
