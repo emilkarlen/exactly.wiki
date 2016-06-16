@@ -38,6 +38,11 @@ It is possible, though, to set it in a test suite:
     my-second-bash-test.case
 
 
+Run it with:
+
+    $ exactly suite my-bash.suite
+
+
 'hello.case' tests some Haskell:
 
 
