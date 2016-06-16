@@ -170,13 +170,13 @@ This can be used to inspect the outcome of the "setup" phase, e.g.
 Exactly has build in help for all concepts, and instructions.
 
 
-Use `---help` and `help ITEM` to get help.
+Use `exactly --help` or `exactly help` to get brief help.
 
-`help help` displays a summary of help items.
+`exactly help help` displays a summary of help options.
 
-`help instructions` lists the instructions that are available in each "phase".
+`exactly help instructions` lists the instructions that are available in each "phase".
 
-`help htmldoc` generates a html file that is an introduction and reference to the program.
+`exactly help htmldoc` outputs html that is an introduction and reference to the program.
 
 (This html reference is found
 [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
