@@ -52,7 +52,7 @@ Run it with:
     
     import Data.List
     
-    main = mapM_ putStrLn [hello n | n <- [1..3] ]
+    main = mapM_ (putStrLn . hello) [1..3]
      where
        hello n = concat $ intersperse ", " $ replicate n "hello"
     
