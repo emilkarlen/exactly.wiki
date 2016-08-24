@@ -1,3 +1,24 @@
+# Table of contents
+
+* Basics
+    * Checking output and exitcode
+    * Setting the contents of stdin
+    * Checking the contents of arbitrary files
+    * Checking absolute paths
+* Environment
+    * Populating the CWD with files and directories
+    * Environment variables
+    * Current directory
+* Custom behaviour
+* Additional phases
+    * Cleanup
+    * Preparing for assert
+* Organizing tests
+    * Reference of files from within a test case
+    * Test suites
+* Skipping test cases, and expecting failure
+
+
 # Basics
 
 ## Checking output and exitcode
