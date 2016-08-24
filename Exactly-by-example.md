@@ -2,8 +2,9 @@
 
 ## Checking output and exitcode
 
-Assume that `hello-world` is an executable program.
-You can check its behaviour using a test case located in the same directory as `hello-world`:
+Assume you want to test your new `hello-world` program, which is an executable file.
+
+You can do this by writing a test case file, located in the same directory as your `hello-world` executable:
 
 
     [act]
@@ -19,7 +20,14 @@ You can check its behaviour using a test case located in the same directory as `
     exitcode 0
 
 
-Maybe you want to have the expected output in a separate file:
+If the file `hello-world.case` contains this text, you can execute the test:
+
+
+    $ exactly hello-world.case
+    PASS
+   
+
+Maybe you prefer to have the expected output in a separate file:
 
 
     [act]
@@ -33,7 +41,15 @@ Maybe you want to have the expected output in a separate file:
     exitcode 0
 
 
-And you want to be sure that nothing is output on stderr:
+If `hello-world-output.txt` is found in the same directory as the test case file, and contains the expected output,
+then the test will pass:
+
+
+    $ exactly hello-world.case
+    PASS
+
+
+Let's say you want to be sure that nothing is output on stderr:
 
 
     [act]
@@ -70,7 +86,7 @@ You want to test a program, `addressbook`, that is expected to read from stdin:
     EOF
 
 
-The contents of stdin can be specified directly in the test case file:
+The contents of stdin can be specified directly in the test case file, using shell "here document" syntax:
 
 
     [setup]
@@ -88,6 +104,68 @@ The contents of stdin can be specified directly in the test case file:
     stdout <<EOF
     expected@email.org
     EOF
+
+
+## Checking the contents of arbitrary files
+
+
+You also want to test the new feature of `addressbook` that writes the output to a file.
+Use the `contents` assertion for this:
+
+
+    [setup]
+
+    stdin <<EOF
+    Test Testingson expected@email.org
+    EOF
+
+    [act]
+
+    addressbook --get-email-of --name 'Test Testingson' --write-output-to actual-result.txt
+
+    [assert]
+
+    contents actual-result.txt <<EOF
+    expected@email.org
+    EOF
+
+
+## Checking absolute paths
+
+
+If the text you want to check contains absolute paths, for example the current directory, then there
+is no way to check for the expected value using a hard coded value.  The reason is that each test case
+uses its own temporary sandbox directory.
+
+Let's say you want to test your own pwd program:
+
+    [act]
+    
+    my-pwd
+
+
+If the program is correct, it will output something like
+
+
+    /tmp/exactly-3jeu5mks76sfvsow/act
+
+
+This happens to be the value of the environment variable `EXACTLY_ACT`.
+And the way to test this is to tell Exactly to replace occurrences of these values with the name of the variable:
+
+
+    [act]
+    
+    my-pwd
+
+    [assert]
+    
+    stdout --with-replaced-env-vars <<EOF
+    EXACTLY_ACT
+    EOF
+
+
+The assertions `contents`, `stdout` and `stderr` all have this option.
 
 
 # Environment
@@ -340,7 +418,34 @@ But there might be a problem with certain preparations depending on some asserti
     EOF
 
 
-# Test suites
+# Organizing tests
+
+## Reference of files from within a test case
+
+References to files in a test case, that use relative paths, are relative what is called the "home" directory.
+This defaults to the directory that contains the test case file. But it may be changed using the "home" instruction.
+
+The argument of "home" is a path.
+
+If it's relative, as in:
+
+
+    [conf]
+    
+    home ..
+    
+
+then the path is relative the current home directory.
+
+Or it is absolute:
+
+
+    [conf]
+    
+    home /usr/bin 
+
+
+## Test suites
 
 
 Test cases can be organized into suites and sub suites.
@@ -362,7 +467,41 @@ Here is a simple test suite:
     pkg/suite.suite
     **/*.suite
 
-
 If the file ``my-suite.suite`` contains this text, then ``exactly`` can run it:
 
     $ exactly suite my-suite.suite
+
+
+# Skipping test cases, and expecting failure
+
+
+You can skip a test by setting its "mode" to SKIP:
+
+
+    [conf]
+    
+    mode SKIP
+    
+    ... 
+
+
+If this is `skipped-test.case`:
+
+    $ exactly skipped-test.case
+    SKIPPED
+
+
+If you know a test is failing, but this is what is expected, you can mark is an expected failure:
+
+    [conf]
+
+    mode XFAIL
+
+    ...
+
+
+If this is `failing-test.case`:
+
+    $ exactly failing-test.case
+    XFAIL
+
