@@ -1,7 +1,7 @@
 Exactly has built in help for all phases, instructions, concepts etc.
 
 
-Use `exactly --help` or `exactly help` to get brief help.
+`exactly --help` or `exactly help` gives brief help.
 
 `exactly help help` displays all help options.
 
