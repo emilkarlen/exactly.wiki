@@ -192,7 +192,7 @@ This can be used to inspect the outcome of the "setup" phase, e.g.
 # EXAMPLES
 
 
-See the `examples/` directory for examples.
+See the [examples/](https://github.com/emilkarlen/exactly/tree/master/examples) directory for examples.
 
 
 # AUTHOR
