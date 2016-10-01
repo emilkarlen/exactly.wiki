@@ -1,3 +1,10 @@
+* [Source code in the act phase](#source-code-in-the-act-phase)
+* [Executing a script file in a sandbox directory](#executing-a-script-file-in-a-sandbox-directory)
+* [Setting the actor in a test suite](#setting-the-actor-in-a-test-suite)
+* [Any language for which you have an interpreter can be used](#any-language-for-which-you-have-an-interpreter-can-be-used)
+
+# Source code in the act phase
+
 `exactly` can include source code as the "act" phase if the `--actor` option is used.
 
 Here is a test case with a bash script:
@@ -23,7 +30,7 @@ If 'my-bash-test.case' contains this test case `exactly` can run it:
     $ exactly --actor /bin/bash my-bash-test.case
 
 
-## Executing a script file in a sandbox directory
+# Executing a script file in a sandbox directory
 
 
 Since the "act" phase is the default phase, a script source file is a valid test case, only it got no assertions.
@@ -33,7 +40,7 @@ So, for example, a shell script 'my-script.sh' may be executed by `exactly`:
     PASS
 
 `exactly` will execute the script inside the temporary sandbox directory, as usual.
-So this is a way to eaily test run a script in a sandbox.
+So this is a way to test run a script in a sandbox.
 
 The `PASS` outcome is not very useful though, since it will be the one and only outcome.
  
@@ -46,7 +53,7 @@ the output from the script:
 Stdout, stderr and the exit code from `exactly` will be that of 'my-script.sh'. 
 
 
-## Setting the actor in a test suite
+# Setting the actor in a test suite
 
 
 The actor cannot be set in a test case, so you have to supply it on the command line.
@@ -69,7 +76,7 @@ Run it with:
     $ exactly suite my-bash.suite
 
 
-## Any language for which you have an interpreter can be used
+# Any language for which you have an interpreter can be used
 
 
 'hello.case' tests some Haskell:
