@@ -1,6 +1,16 @@
+* [Dependencies](#dependencies)
+* [Installing using pip](#installing-using-pip)
+* [Installing from sources](#installing-from-sources)
+* [Running Exactly from sources](#running-exactly-from-sources)
+* [Testing Exactly](#testing-exactly)
+
+# Dependencies
+
 Exactly is written entirely in Python and does not require any external libraries.
 
 Exactly requires Python >= 3.4 (not tested on earlier version of Python 3).
+
+# Installing using pip
 
 Use `pip` to install the latest version from PyPI:
 
@@ -12,17 +22,21 @@ Since Exactly is a Python 3 program, the `pip` executable for Python 3 may be na
 
     $ pip3 install exactly
 
+# Installing from sources
+
 Use "setuptools" to install from sources:
 
     $ python3 setup.py build
 
     $ sudo python3 setup.py install
 
+# Running Exactly from sources
 
 `exactly` can also be run directly from sources:
 
     python3 src/default-main-program-runner.py
 
+# Testing Exactly
 
 To run `exactly`'s test suite:
 
