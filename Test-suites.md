@@ -34,7 +34,7 @@ specifying a "preprocessor" and "actor".
 
     [conf]
 
-    preprocessor /bin/m4
+    preprocessor /bin/m4 -P
 
     actor /usr/bin/runhaskell
 
