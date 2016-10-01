@@ -9,12 +9,8 @@ Use `exactly --help` or `exactly help` to get brief help.
 
 `exactly help INSTRUCTION` describes the instruction with name INSTRUCTION.
 
-`exactly help htmldoc` outputs html that is an introduction and reference to the program, that includes
-all built in help.
-
-(The html reference is found
-[here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
-.)
+`exactly help htmldoc` outputs [html](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
+that is an introduction and reference to the program, that includes all built in help.
 
 Here is the output from `exactly help help` (version 0.7):
 
