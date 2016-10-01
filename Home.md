@@ -1,10 +1,30 @@
 Exactly tests a command line program by executing it in a temporary sandbox directory and inspecting its result.
 
-The test fixture and assertions are written using "instructions" that mimics the syntax of unix shell commands, with options and arguments.
+* [ABOUT](#about)
+* [TEST CASES](#test-cases)
+  * [A test case is as a plain text file](#a-test-case-is-as-a-plain-text-file)
+  * [A complex example](#a-complex-example)
+  * ["act" is the default phase](#act-is-the-default-phase)
+  * [Print output from the tested program](#print-output-from-the-tested-program)
+  * [Keeping the sandbox directory for later inspection](#keeping-the-sandbox-directory-for-later-inspection)
+* [EXAMPLES](#examples)
+* [AUTHOR](#author)
+
+# ABOUT
 
 A test is organized into "phases", where each phase is a sequence of instructions, that behave a bit like a script.
 
-Supports individual test cases and test suites.
+The phases are:
+ * conf
+ * setup
+ * act
+ * before-assert
+ * assert
+ * cleanup
+
+The test fixture and assertions are written using "instructions" that mimics the syntax of unix shell commands, with options and arguments.
+
+Exactly supports individual test cases and test suites.
 
 Exactly has a built in help system.
 
@@ -19,6 +39,7 @@ Most, or all, features work on Windows, but Exactly's own test suite has not bee
 
 # TEST CASES
 
+### A test case is as a plain text file
 
 A test case is written as a plain text file:
 
@@ -52,6 +73,7 @@ This test assumes that
 * the system under test - the `addressbook` program - is is found in the same directory as the test case file
 * the file "an-address-book.txt" (that is referenced from the test case) is found in the same directory as the test case file
 
+### A complex example
 
 The following test case displays a potpurri of functionality. (Beware that this test case does not make sense! -
 it just displays some of `exactly`'s functionality.)
