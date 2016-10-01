@@ -8,6 +8,10 @@ Use `pip` to install the latest version from PyPI:
 
 This installs the python library and the `exactly` executable.
 
+Since Exactly is a Python 3 program, the `pip` executable for Python 3 may be named `pip3` on your system:
+
+    $ pip3 install exactly
+
 Use "setuptools" to install from sources:
 
     $ python3 setup.py build
