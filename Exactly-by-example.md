@@ -1,22 +1,20 @@
-# Table of contents
-
-* Basics
-    * Checking output and exitcode
-    * Setting the contents of stdin
-    * Checking the contents of arbitrary files
-    * Checking absolute paths
-* Environment
-    * Populating the CWD with files and directories
-    * Environment variables
-    * Current directory
-* Custom behaviour
-* Additional phases
-    * Cleanup
-    * Preparing for assert
-* Organizing tests
-    * Reference of files from within a test case
-    * Test suites
-* Skipping test cases, and expecting failure
+* [Basics](#basics)
+    * [Checking output and exitcode](#checking-output-and-exitcode)
+    * [Setting the contents of stdin](#setting-the-contents-of-stdin)
+    * [Checking the contents of arbitrary files](#checking-the-contents-of-arbitrary-files)
+    * [Checking absolute paths](#checking-absolute-paths)
+* [Environment](#environment)
+    * [Populating the CWD with files and directories](#populating-the-cwd-with-files-and-directories)
+    * [Environment variables](#environment-variables)
+    * [Current directory](#current-directory)
+* [Custom behaviour](#custom-behaviour)
+* [Additional phases](#additional-phases)
+    * [Cleanup](#cleanup)
+    * [Preparing for assert](#preparing-for-assert)
+* [Organizing tests](#organizing-tests)
+    * [Reference of files from within a test case](#reference-of-files-from-within-a-test-case)
+    * [Test suites](#test-suites)
+* [Skipping test cases, and expecting failure](#skipping-test-cases-and-expecting-failure)
 
 
 # Basics
