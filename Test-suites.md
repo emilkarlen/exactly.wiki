@@ -29,8 +29,7 @@ If the file `mysuite.suite` contains a test suite, it is run by
 
 # Configuring execution of test cases
 
-Suites can also configure how the test cases within it should be executed by
-specifying a "preprocessor" and "actor".
+Suites can also configure how the test cases within it should be executed:
 
     [conf]
 
@@ -45,3 +44,7 @@ specifying a "preprocessor" and "actor".
 
 Note that the configuration in a test suite will only apply to
 the test cases listed directly in the suite itself, and not in sub suites.
+
+Help on configuration of suites is available via:
+
+    $ exactly help suite conf
