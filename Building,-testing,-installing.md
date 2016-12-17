@@ -34,14 +34,14 @@ Use "setuptools" to install from sources:
 
 Exactly can also be run directly from sources:
 
-    python3 src/default-main-program-runner.py
+    $ python3 src/default-main-program-runner.py
 
 # Testing Exactly
 
 To run Exactly's test suite:
 
-    python3 test/run-test-suite.py
+    $ python3 test/run-test-suite.py
 
 To run the test suite towards an installed program:
 
-    python3 test/run-test-suite-towards-installed-program.py
+    $ python3 test/run-test-suite-towards-installed-program.py
