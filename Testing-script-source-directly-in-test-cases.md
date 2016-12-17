@@ -5,9 +5,13 @@
 
 # Source code in the act phase
 
-`exactly` can include source code as the "act" phase if the `--actor` option is used.
+`exactly` can include source code as the "act" phase by using the "interpreter" actor.
 
 Here is a test case with a bash script:
+
+    [conf]
+    
+    actor bash
 
     [act]
     
@@ -19,7 +23,7 @@ Here is a test case with a bash script:
     
     exitcode 0
     
-    stdout <<EOF
+    stdout equals <<EOF
     sh
     ash
     bash
@@ -27,7 +31,8 @@ Here is a test case with a bash script:
 
 If 'my-bash-test.case' contains this test case `exactly` can run it:
 
-    $ exactly --actor /bin/bash my-bash-test.case
+    > exactly my-bash-test.case
+    PASS
 
 
 # Executing a script file in a sandbox directory
@@ -36,7 +41,7 @@ If 'my-bash-test.case' contains this test case `exactly` can run it:
 Since the "act" phase is the default phase, a script source file is a valid test case, only it got no assertions.
 So, for example, a shell script 'my-script.sh' may be executed by `exactly`:
 
-    $ exactly --actor /bin/sh my-script.sh
+    > exactly --actor /bin/sh my-script.sh
     PASS
 
 `exactly` will execute the script inside the temporary sandbox directory, as usual.
@@ -47,33 +52,28 @@ The `PASS` outcome is not very useful though, since it will be the one and only 
 It is more useful to use the `--act` option to skip the PASS/FAIL information, and instead output
 the output from the script:
 
-    $ exactly --actor /bin/sh --act my-script.sh
+    > exactly --actor /bin/sh --act my-script.sh
     <output from script>
 
 Stdout, stderr and the exit code from `exactly` will be that of 'my-script.sh'. 
+
+Unfortunately, there is currently no way to supply command line arguments to the my-script.sh program.
 
 
 # Setting the actor in a test suite
 
 
-The actor cannot be set in a test case, so you have to supply it on the command line.
-
-It is possible, though, to set it in a test suite:
+A test suite can specify which actor to use for every test case in it. 
 
 
     [conf]
     
-    actor /bin/bash
+    actor bash
     
     [cases]
     
     my-first-bash-test.case
     my-second-bash-test.case
-
-
-Run it with:
-
-    $ exactly suite my-bash.suite
 
 
 # Any language for which you have an interpreter can be used
@@ -82,9 +82,11 @@ Run it with:
 'hello.case' tests some Haskell:
 
 
-    [act]
+    [conf]
     
-    module Main where
+    actor runhaskell
+    
+    [act]
     
     import Data.List
     
@@ -92,22 +94,16 @@ Run it with:
      where
        hello n = concat $ intersperse ", " $ replicate n "hello"
     
-    
     [assert]
     
     exitcode 0
     
-    stdout <<EOF
+    stdout equals <<EOF
     hello
     hello, hello
     hello, hello, hello
     EOF
 
 
-We can run this if we have the Haskell interpreter 'runhaskell':
-
-    $ exactly --actor /usr/bin/runhaskell hello.case
-
-
 There are probably better ways to test your Haskell program, 
-but hopefully this gives a hint of how `--actor` can be used!
+but hopefully this gives a hint of how actors can be used!
