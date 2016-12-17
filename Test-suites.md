@@ -8,7 +8,6 @@
 
 ## A simple suite
 
-    [cases]
     first.case
     second.case
     
