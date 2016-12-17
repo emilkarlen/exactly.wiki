@@ -34,7 +34,7 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
     EOF
 
 
-If the file 'addressbook.case' contains this test case, then `exactly` can execute it:
+If the file 'addressbook.case' contains this test case, then Exactly can execute it:
 
 
     > exactly addressbook.case
@@ -47,7 +47,7 @@ This test assumes that
 * the system under test - the `addressbook` program - is is found in the same directory as the test case file
 * the file "an-address-book.txt" (that is referenced from the test case) is found in the same directory as the test case file
 
-The `home` instruction can be used to change where `exactly` looks for files referenced from the test case.
+The `home` instruction can be used to change where Exactly looks for files referenced from the test case.
 
 
 ### Using shell commands
@@ -97,7 +97,7 @@ Most, or all, features work on Windows, but Exactly's own test suite has not bee
 `[act]` is not needed to indicate what is being checked, since the "act" phase is the default "phase".
  
 The following is a valid test case,
-and if run by `exactly`, it won't remove anything (since it is executed inside a temporary sandbox directory):
+and if run by Exactly, it won't remove anything (since it is executed inside a temporary sandbox directory):
 
     $ rm -rf *
 
@@ -105,7 +105,7 @@ and if run by `exactly`, it won't remove anything (since it is executed inside a
 #### Print output from the tested program
 
 
-If `--act` is used, the output of the tested program (the "act" phase) will become the output of `exactly` -
+If `--act` is used, the output of the tested program (the "act" phase) will become the output of Exactly -
 stdout, stderr and exit code.
 
 
@@ -167,7 +167,7 @@ To see the effect of the setup of this case::
 # A complex example
 
 The following test case displays a potpurri of functionality. (Beware that this test case does not make sense! -
-it just displays some of `exactly`'s functionality.)
+it just displays some of Exactly's functionality.)
 
 
     [conf]

@@ -32,13 +32,13 @@ Use "setuptools" to install from sources:
 
 # Running Exactly from sources
 
-`exactly` can also be run directly from sources:
+Exactly can also be run directly from sources:
 
     python3 src/default-main-program-runner.py
 
 # Testing Exactly
 
-To run `exactly`'s test suite:
+To run Exactly's test suite:
 
     python3 test/run-test-suite.py
 

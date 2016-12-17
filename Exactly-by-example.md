@@ -523,7 +523,7 @@ Here is a simple test suite:
     pkg/suite.suite
     **/*.suite
 
-If the file ``my-suite.suite`` contains this text, then ``exactly`` can run it:
+If the file ``my-suite.suite`` contains this text, then `Exactly` can run it:
 
     $ exactly suite my-suite.suite
 

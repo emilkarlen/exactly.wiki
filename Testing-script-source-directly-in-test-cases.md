@@ -5,7 +5,7 @@
 
 # Source code in the act phase
 
-`exactly` can include source code as the "act" phase by using the "interpreter" actor.
+Exactly can include source code as the "act" phase by using the "interpreter" actor.
 
 Here is a test case with a bash script:
 
@@ -29,7 +29,7 @@ Here is a test case with a bash script:
     bash
     EOF
 
-If 'my-bash-test.case' contains this test case `exactly` can run it:
+If 'my-bash-test.case' contains this test case Exactly can run it:
 
     > exactly my-bash-test.case
     PASS
@@ -39,12 +39,12 @@ If 'my-bash-test.case' contains this test case `exactly` can run it:
 
 
 Since the "act" phase is the default phase, a script source file is a valid test case, only it got no assertions.
-So, for example, a shell script 'my-script.sh' may be executed by `exactly`:
+So, for example, a shell script 'my-script.sh' may be executed by Exactly:
 
     > exactly --actor /bin/sh my-script.sh
     PASS
 
-`exactly` will execute the script inside the temporary sandbox directory, as usual.
+Exactly will execute the script inside the temporary sandbox directory, as usual.
 So this is a way to test run a script in a sandbox.
 
 The `PASS` outcome is not very useful though, since it will be the one and only outcome.
@@ -55,7 +55,7 @@ the output from the script:
     > exactly --actor /bin/sh --act my-script.sh
     <output from script>
 
-Stdout, stderr and the exit code from `exactly` will be that of 'my-script.sh'. 
+Stdout, stderr and the exit code from Exactly will be that of 'my-script.sh'. 
 
 Unfortunately, there is currently no way to supply command line arguments to the my-script.sh program.
 
