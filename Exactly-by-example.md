@@ -1,5 +1,6 @@
 * [Basics](#basics)
     * [Checking output and exitcode](#checking-output-and-exitcode)
+    * [Testing a shell command](#testing-a-shell-command)
     * [Setting the contents of stdin](#setting-the-contents-of-stdin)
     * [Checking the contents of arbitrary files](#checking-the-contents-of-arbitrary-files)
     * [Checking absolute paths](#checking-absolute-paths)
@@ -32,7 +33,7 @@ You can do this by writing a test case file, located in the same directory as yo
 
     [assert]
 
-    stdout <<EOF
+    stdout equals <<EOF
     Hello, World!
     EOF
 
@@ -42,7 +43,7 @@ You can do this by writing a test case file, located in the same directory as yo
 If the file `hello-world.case` contains this text, you can execute the test:
 
 
-    $ exactly hello-world.case
+    > exactly hello-world.case
     PASS
    
 
@@ -55,7 +56,7 @@ Maybe you prefer to have the expected output in a separate file:
 
     [assert]
 
-    stdout hello-world-output.txt
+    stdout equals hello-world-output.txt
 
     exitcode 0
 
@@ -64,8 +65,22 @@ If `hello-world-output.txt` is found in the same directory as the test case file
 then the test will pass:
 
 
-    $ exactly hello-world.case
+    > exactly hello-world.case
     PASS
+
+
+Maybe you are only interested in that the output contains the word 'Hello'
+
+
+    [act]
+
+    hello-world
+
+    [assert]
+
+    stdout contains 'Hello'
+
+    exitcode 0
 
 
 Let's say you want to be sure that nothing is output on stderr:
@@ -77,11 +92,25 @@ Let's say you want to be sure that nothing is output on stderr:
 
     [assert]
 
-    stdout hello-world-output.txt
+    stdout contains 'Hello'
 
     stderr empty
     
     exitcode 0
+
+
+## Testing a shell command
+
+
+    [act]
+
+    $ echo 'Hello, World!'
+
+    [assert]
+
+    stdout equals <<EOF
+    Hello, World!
+    EOF
 
 
 ## Setting the contents of stdin
@@ -100,7 +129,7 @@ You want to test a program, `addressbook`, that is expected to read from stdin:
 
     [assert]
 
-    stdout <<EOF
+    stdout equals <<EOF
     expected@email.org
     EOF
 
@@ -120,7 +149,7 @@ The contents of stdin can be specified directly in the test case file, using she
 
     [assert]
 
-    stdout <<EOF
+    stdout equals <<EOF
     expected@email.org
     EOF
 
@@ -144,7 +173,7 @@ Use the `contents` assertion for this:
 
     [assert]
 
-    contents actual-result.txt <<EOF
+    contents actual-result.txt equals <<EOF
     expected@email.org
     EOF
 
@@ -160,7 +189,7 @@ Let's say you want to test your own pwd program:
 
     [act]
     
-    my-pwd
+    $ pwd
 
 
 If the program is correct, it will output something like
@@ -175,11 +204,11 @@ And the way to test this is to tell Exactly to replace occurrences of these valu
 
     [act]
     
-    my-pwd
+    $ pwd
 
     [assert]
     
-    stdout --with-replaced-env-vars <<EOF
+    stdout --with-replaced-env-vars equals <<EOF
     EXACTLY_ACT
     EOF
 
@@ -201,7 +230,7 @@ This means that executing the following test case will do no harm:
 
     [assert]
 
-    stdout <<EOF
+    stderr equals <<EOF
     No files removed - current directory is empty!
     EOF
 
@@ -240,7 +269,7 @@ The following case gives some clues:
     [assert]
 
 
-    stdout <<EOF
+    stdout equals <<EOF
     empty-directory/
     empty-file.txt
     file name with spaces.txt
@@ -250,7 +279,7 @@ The following case gives some clues:
     non-empty-file.txt
     EOF
 
-    contents non-empty-file.txt <<EOF
+    contents non-empty-file.txt equals <<EOF
     Some contents.
     EOF
 
@@ -279,7 +308,7 @@ Existing files can be installed into the temporary sandbox directory:
     [assert]
 
 
-    stdout <<EOF
+    stdout equals <<EOF
     my-dir/
     my-dir/existing-file
     my-dir/existing-sub-dir/
@@ -290,7 +319,7 @@ Existing files can be installed into the temporary sandbox directory:
 This assumes that `my-dir` and `my-file.txt` exists
 and are located in the same directory as the test case file.
 
-`my-dir` is assumed to contain one sub directory and one file.
+The directory from where to install files can be set by the `home` instruction.
 
 
 ## Environment variables
@@ -307,6 +336,10 @@ Environment variables are manipulated by the `env` instruction:
 
     ...
     
+Environment variables are available both to the system under test
+in the "act" phase,
+and instructions in other phases.
+
 
 ## Current directory
 
@@ -338,7 +371,7 @@ The current directory can be changed using the `cd` instruction:
     [assert]
     
     
-    stdout <<EOF
+    stdout equals <<EOF
     in-execution-dir.txt
     EOF
     
@@ -354,10 +387,10 @@ The current directory can be changed using the `cd` instruction:
 # Custom behaviour
 
 
-The `run` and `shell` instructions can be used to incorporate custom behaviour in a test case.
+The `run` and `$` instructions can be used to incorporate custom behaviour in a test case.
 
 `run` runs an arbitrary program, either executable or source code.
-`shell` executes a command using the operating system shell.
+`$` executes a command using the operating system's shell.
 
 When these instructions are used in the "assert" phase, they act as assertions,
 with a zero exit status meaning that the assertion passed.
@@ -375,7 +408,7 @@ with a zero exit status meaning that the assertion passed.
         
     run my-assert-helper-program
     
-    shell test -f file-that-is-expected-to-exist
+    $ test -f file-that-is-expected-to-exist
 
 
 `run` has additional forms:
@@ -427,11 +460,11 @@ But there might be a problem with certain preparations depending on some asserti
     
     [before-assert]
     
-    shell sort output.txt > sorted-output.txt
+    $ sort output.txt > sorted-output.txt
     
     [assert]
     
-    contents sorted-output.txt <<EOF
+    contents sorted-output.txt equals <<EOF
     1st line
     2nd line
     EOF
@@ -461,7 +494,11 @@ Or it is absolute:
 
     [conf]
     
-    home /usr/bin 
+    home /bin 
+
+    [act]
+    
+    ls
 
 
 ## Test suites
