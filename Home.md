@@ -5,7 +5,6 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
   * [Using shell commands](#using-shell-commands)
 * [About](#about)
 * [Some features](#some-features)
-  * [A complex example](#a-complex-example)
   * ["act" is the default phase](#act-is-the-default-phase)
   * [Print output from the tested program](#print-output-from-the-tested-program)
   * [Keeping the sandbox directory for later inspection](#keeping-the-sandbox-directory-for-later-inspection)
