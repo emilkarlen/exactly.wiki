@@ -1,16 +1,67 @@
 Exactly tests a command line program by executing it in a temporary sandbox directory and inspecting its result.
 
-* [ABOUT](#about)
-* [TEST CASES](#test-cases)
+* [Example](#example)
   * [A test case is as a plain text file](#a-test-case-is-as-a-plain-text-file)
+  * [Using shell commands](#using-shell-commands)
+* [About](#about)
+* [Some features](#some-features)
   * [A complex example](#a-complex-example)
   * ["act" is the default phase](#act-is-the-default-phase)
   * [Print output from the tested program](#print-output-from-the-tested-program)
   * [Keeping the sandbox directory for later inspection](#keeping-the-sandbox-directory-for-later-inspection)
-* [EXAMPLES](#examples)
-* [AUTHOR](#author)
+* [A complex example](#a-complex-example)
+* [More examples](#more-examples)
+* [Author](#author)
 
-# ABOUT
+# Example
+
+### A test case is as a plain text file
+
+    [setup]
+
+    stdin an-address-book.txt
+
+    [act]
+
+    addressbook --get-email-of --name 'Test Testingson'
+
+    [assert]
+
+    exitcode 0
+
+    stdout equals <<EOF
+    expected@email.org
+    EOF
+
+
+If the file 'addressbook.case' contains this test case, then `exactly` can execute it:
+
+
+    > exactly addressbook.case
+    PASS
+
+
+"PASS" means that the two assertions were satisfied.
+
+This test assumes that
+* the system under test - the `addressbook` program - is is found in the same directory as the test case file
+* the file "an-address-book.txt" (that is referenced from the test case) is found in the same directory as the test case file
+
+The `home` instruction can be used to change where `exactly` looks for files referenced from the test case.
+
+
+### Using shell commands
+
+Shell commands can be used both as the sut (system under test), and as assertions.
+
+    $ echo ${PATH}
+
+    [assert]
+
+    $ < ../result/stdout tr ':' '\n' | grep '^/usr/local/bin$'
+
+
+# About
 
 A test is organized into "phases", where each phase is a sequence of instructions, that behave a bit like a script.
 
@@ -37,43 +88,83 @@ Exactly has been tested on Linux and OS X.
 Most, or all, features work on Windows, but Exactly's own test suite has not been completely ported to Windows.
 
 
-# TEST CASES
+# Some features
 
-### A test case is as a plain text file
 
-A test case is written as a plain text file:
+#### [act] is the default phase
+
+
+`[act]` is not needed to indicate what is being checked, since the "act" phase is the default "phase".
+ 
+The following is a valid test case,
+and if run by `exactly`, it won't remove anything (since it is executed inside a temporary sandbox directory):
+
+    $ rm -rf *
+
+
+#### Print output from the tested program
+
+
+If `--act` is used, the output of the tested program (the "act" phase) will become the output of `exactly` -
+stdout, stderr and exit code.
+
+
+    $ echo Hello World
+
+    [assert]
+
+    stdout contains Hello
+
+
+    > exactly --act hello-world.case
+    Hello World
+     
+
+The test case is executed in the sandbox, as usual.
+
+
+#### Keeping the sandbox directory for later inspection
+
+
+If `--keep` is used, the sandbox directory will not be deleted, and its name will be printed. 
+
+This can be used to inspect the outcome of the "setup" phase, e.g.
 
     [setup]
 
-    stdin an-address-book.txt
+    file my-file <<EOF
+    file contents
+    EOF
 
     [act]
 
-    addressbook --get-email-of --name 'Test Testingson'
+    my-prog my-file
 
     [assert]
 
     exitcode 0
 
-    stdout <<EOF
-    expected@email.org
-    EOF
+To see the effect of the setup of this case::
 
+    > exactly --keep my-test.case
+    /tmp/exactly-8fe6wbagmm0wutlt
+    
+    > find /tmp/exactly-8fe6wbagmm0wutlt
+    /tmp/exactly-8fe6wbagmm0wutlt
+    /tmp/exactly-8fe6wbagmm0wutlt/tmp
+    /tmp/exactly-8fe6wbagmm0wutlt/tmp/user
+    /tmp/exactly-8fe6wbagmm0wutlt/tmp/internal
+    /tmp/exactly-8fe6wbagmm0wutlt/testcase
+    /tmp/exactly-8fe6wbagmm0wutlt/act
+    /tmp/exactly-8fe6wbagmm0wutlt/act/my-file
+    /tmp/exactly-8fe6wbagmm0wutlt/result
+    /tmp/exactly-8fe6wbagmm0wutlt/result/exitcode
+    /tmp/exactly-8fe6wbagmm0wutlt/result/stderr
+    /tmp/exactly-8fe6wbagmm0wutlt/result/stdout
+    /tmp/exactly-8fe6wbagmm0wutlt/log
+    
 
-If the file 'addressbook.case' contains this test case, then `exactly` can execute it:
-
-
-    > exactly addressbook.case
-    PASS
-
-
-"PASS" means that the two assertions were satisfied.
-
-This test assumes that
-* the system under test - the `addressbook` program - is is found in the same directory as the test case file
-* the file "an-address-book.txt" (that is referenced from the test case) is found in the same directory as the test case file
-
-### A complex example
+# A complex example
 
 The following test case displays a potpurri of functionality. (Beware that this test case does not make sense! -
 it just displays some of `exactly`'s functionality.)
@@ -83,7 +174,7 @@ it just displays some of `exactly`'s functionality.)
 
 
     mode SKIP
-    # This will case the test case to not be executed.
+    # This will cause the test case to not be executed.
 
 
     [setup]
@@ -126,7 +217,7 @@ it just displays some of `exactly`'s functionality.)
     cd ..
     # Moves back to the original current directory.
 
-    shell sort root-dir-for-act-phase/output-from-sut.txt > sorted.txt
+    $ sort root-dir-for-act-phase/output-from-sut.txt > sorted.txt
 
 
     [assert]
@@ -134,9 +225,11 @@ it just displays some of `exactly`'s functionality.)
 
     exitcode != 0
 
-    stdout <<EOF
+    stdout equals <<EOF
     This is the expected output from the-system-under-test
     EOF
+
+    stdout --with-replaced-env-vars contains 'EXACTLY_ACT:[0-9]+'
 
     stderr empty
 
@@ -144,7 +237,9 @@ it just displays some of `exactly`'s functionality.)
 
     contents a-second-file.txt ! empty
 
-    contents another-file.txt --with-replaced-env-vars expected-content.txt
+    contents another-file.txt --with-replaced-env-vars equals expected-content.txt
+
+    contents file.txt contains 'my .* reg ex'
 
     type actual-file directory
 
@@ -156,46 +251,18 @@ it just displays some of `exactly`'s functionality.)
     [cleanup]
 
 
-    shell umount my-test-mount-point
+    $ umount my-test-mount-point
 
     run my-prog-that-removes-database 'my test database'
 
 
-#### [act] is the default phase
+# More examples
 
 
-`[act]` is not needed to indicate what is being checked, since the "act" phase is the default "phase".
- 
-The following is a valid test case,
-and if run by `exactly`, it won't remove anything (since it is executed inside a temporary sandbox directory):
-
-    /bin/rm -rf *
+See the [examples/](https://github.com/emilkarlen/exactly/tree/master/examples) directory of the source repository for examples.
 
 
-#### Print output from the tested program
-
-
-If `--act` is used, the output of the tested program (the "act" phase) will become the output of `exactly` -
-stdout, stderr and exit code.
-
-The test case is executed in the sandbox, as usual.
-
-
-#### Keeping the sandbox directory for later inspection
-
-
-If `--keep` is used, the sandbox directory will not be deleted, and its name will be printed. 
-
-This can be used to inspect the outcome of the "setup" phase, e.g.
-
-
-# EXAMPLES
-
-
-See the [examples/](https://github.com/emilkarlen/exactly/tree/master/examples) directory for examples.
-
-
-# AUTHOR
+# Author
 
 
 Emil Karlén

@@ -1,10 +1,20 @@
 * [Test suites are plain text files](#test-suites-are-plain-text-files)
 * [Running test suites](#running-test-suites)
+ * [Unit XML reporting](#unit-xml-reporting)
 * [Configuring execution of test cases](#configuring-execution-of-test-cases)
+* [Help](#help)
 
 # Test suites are plain text files
 
-Tests can be grouped into suites:
+## A simple suite
+
+    [cases]
+    first.case
+    second.case
+    
+## A complex suite
+
+A suite can contain test cases and/or sub suites.
 
 
     [cases]
@@ -23,19 +33,48 @@ Tests can be grouped into suites:
 
 # Running test suites
 
-If the file `mysuite.suite` contains a test suite, it is run by
+    > exactly suite simple.suite
+    suite simple.suite: begin
+    case  first.case: (0.006407s) PASS
+    case  second.case: (0.007338s) FAIL
+    suite simple.suite: end
+    
+    Ran 2 tests in 0.014334s
+    
+    FAIL : 1
+    ERROR
 
-    $ exactly suite mysuite.suite
+## JUnit XML reporting
+
+The result of a test suite can be reported as JUnit XML:
+
+    > exactly suite --reporter junit simple.suite
+    <?xml version="1.0" encoding="UTF-8"?>
+    <testsuite errors="0" failures="1" hostname="fenix" name="simple.suite" tests="2"
+     time="0.018146" timestamp="2016-12-17T14:07:23">
+      <properties/>
+      <testcase classname="first.case" name="first.case" time="0.007333"/>
+      <testcase classname="second.case" name="second.case" time="0.010813">
+        <failure type="FAIL">In phase "assert"
+    Line 5: `stdout contains 'World''
+    
+    No lines matching reg exp 'World'
+    </failure>
+      </testcase>
+      <system-out/>
+      <system-err/>
+    </testsuite>
+
 
 # Configuring execution of test cases
 
-Suites can also configure how the test cases within it should be executed:
+A suite can configure how the test cases within it should be executed:
 
     [conf]
 
     preprocessor /bin/m4 -P
 
-    actor /usr/bin/runhaskell
+    actor /bin/bash
 
     [cases]
 
@@ -45,6 +84,12 @@ Suites can also configure how the test cases within it should be executed:
 Note that the configuration in a test suite will only apply to
 the test cases listed directly in the suite itself, and not in sub suites.
 
-Help on configuration of suites is available via:
+Help on configuration of suites is available via::
 
-    $ exactly help suite conf
+    > exactly help suite conf
+
+# Help
+
+An overview of suite functionality is available via::
+
+    > exactly help suite

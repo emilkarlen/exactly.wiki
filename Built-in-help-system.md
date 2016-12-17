@@ -12,7 +12,8 @@ Exactly has built in help for all phases, instructions, concepts etc.
 `exactly help htmldoc` outputs [html](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
 that is an introduction and reference to the program, that includes all built in help.
 
-Here is the output from `exactly help help` (version 0.7):
+Here is the output from `exactly help help` (version 0.8):
+
 
     "exactly help ARGUMENT..." is able to display help about some topics.
 
@@ -70,10 +71,14 @@ Here is the output from `exactly help help` (version 0.7):
 
           Describes an instruction in a suite section.
 
-       help concept
+       help actor [ACTOR]
 
-          Lists all concepts.
+          Lists all actors; or describes a given actor.
 
-       help concept CONCEPT
+       help concept [CONCEPT]
 
-          Describes a concept.
+          Lists all concepts; or describes a given concept.
+
+       help reporter [REPORTER]
+
+          Lists all suite reporters; or describes a given suite reporter.
