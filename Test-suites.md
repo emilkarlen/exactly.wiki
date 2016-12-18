@@ -83,12 +83,12 @@ A suite can configure how the test cases within it should be executed:
 Note that the configuration in a test suite will only apply to
 the test cases listed directly in the suite itself, and not in sub suites.
 
-Help on configuration of suites is available via::
+Help on configuration of suites is available via
 
     > exactly help suite conf
 
 # Help
 
-An overview of suite functionality is available via::
+An overview of suite functionality is available via
 
     > exactly help suite
