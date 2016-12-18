@@ -131,9 +131,7 @@ This can be used to inspect the outcome of the "setup" phase, e.g.
 
     [setup]
 
-    file my-file <<EOF
-    file contents
-    EOF
+    file my-file.txt
 
     [act]
 
@@ -155,7 +153,7 @@ To see the effect of the setup of this case::
     /tmp/exactly-8fe6wbagmm0wutlt/tmp/internal
     /tmp/exactly-8fe6wbagmm0wutlt/testcase
     /tmp/exactly-8fe6wbagmm0wutlt/act
-    /tmp/exactly-8fe6wbagmm0wutlt/act/my-file
+    /tmp/exactly-8fe6wbagmm0wutlt/act/my-file.txt
     /tmp/exactly-8fe6wbagmm0wutlt/result
     /tmp/exactly-8fe6wbagmm0wutlt/result/exitcode
     /tmp/exactly-8fe6wbagmm0wutlt/result/stderr
