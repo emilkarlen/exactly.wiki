@@ -114,6 +114,7 @@ stdout, stderr and exit code.
 
     stdout contains Hello
 
+Then:
 
     > exactly --act hello-world.case
     Hello World
