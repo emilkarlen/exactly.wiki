@@ -142,7 +142,9 @@ This can be used to inspect the outcome of the "setup" phase, e.g.
 
     exitcode 0
 
-To see the effect of the setup of this case::
+The `act` directory is the current directory when the test runs.
+The `file` instruction has put the file `my-file.txt` there:
+
 
     > exactly --keep my-test.case
     /tmp/exactly-8fe6wbagmm0wutlt
