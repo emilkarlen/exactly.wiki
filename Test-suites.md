@@ -1,6 +1,6 @@
 * [Test suites are plain text files](#test-suites-are-plain-text-files)
 * [Running test suites](#running-test-suites)
- * [Unit XML reporting](#unit-xml-reporting)
+ * [JUnit XML reporting](#junit-xml-reporting)
 * [Configuring execution of test cases](#configuring-execution-of-test-cases)
 * [Help](#help)
 
