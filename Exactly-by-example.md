@@ -334,7 +334,7 @@ Environment variables are manipulated by the `env` instruction:
 
     env unset THIS_VARIABLE_SHOULD_NOT_BE_SET
 
-    ...
+    env PATH = '/my-dir:${PATH}'
     
 Environment variables are available both to the system under test
 in the "act" phase,
