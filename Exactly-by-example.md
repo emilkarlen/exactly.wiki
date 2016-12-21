@@ -399,6 +399,8 @@ with a zero exit status meaning that the assertion passed.
     [setup]
     
     run my-setup-helper-program with arguments
+    
+    $ date > timestamp.txt
         
     [act]
     
