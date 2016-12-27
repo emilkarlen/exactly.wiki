@@ -1,5 +1,6 @@
 * [Basics](#basics)
     * [Checking output and exitcode](#checking-output-and-exitcode)
+    * [Testing a source file](#testing-a-source-file)
     * [Testing a shell command](#testing-a-shell-command)
     * [Setting the contents of stdin](#setting-the-contents-of-stdin)
     * [Checking the contents of arbitrary files](#checking-the-contents-of-arbitrary-files)
@@ -97,6 +98,24 @@ Let's say you want to be sure that nothing is output on stderr:
     stderr empty
     
     exitcode 0
+
+
+## Testing a source file
+
+
+    [conf]
+
+    actor --file python
+
+    [act]
+
+    my-python-program.py 'an argument'
+
+    [assert]
+
+    stdout equals <<EOF
+    Arguments: an argument
+    EOF
 
 
 ## Testing a shell command
