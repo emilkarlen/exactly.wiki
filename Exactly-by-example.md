@@ -283,9 +283,9 @@ The following case gives some clues:
     Some contents.
     EOF
 
-    type empty-file.txt regular
+    exists --file empty-file.txt
 
-    type new-directory directory
+    exists --dir new-directory
 
 
 Existing files can be installed into the temporary sandbox directory:
@@ -375,13 +375,13 @@ The current directory can be changed using the `cd` instruction:
     in-execution-dir.txt
     EOF
     
-    type in-execution-dir.txt regular
+    exists --file in-execution-dir.txt
     
     cd ..
     
-    type in-root-dir.txt regular
+    exists --file in-root-dir.txt
     
-    type execution-dir/in-execution-dir.txt regular
+    exists --file execution-dir/in-execution-dir.txt
 
 
 # Custom behaviour

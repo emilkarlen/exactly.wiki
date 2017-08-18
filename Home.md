@@ -243,7 +243,7 @@ it just displays some of Exactly's functionality.)
 
     contents file.txt contains 'my .* reg ex'
 
-    type actual-file directory
+    exists --dir actual-file
 
     cd this-dir-is-where-we-should-be-for-the-following-assertions
 
