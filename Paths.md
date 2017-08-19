@@ -1,11 +1,24 @@
+Handling of absolute and relative paths.
+
+* [Introduction](#introduction)
+* [Motivation](#motivation)
+* [Solution - _relativity roots_](#solution---relativity-roots)
+  * [Using _relativity roots_](#using--relativity-roots-)
+    * [Default _relativity root_ of instructions](#default--relativity-root--of-instructions)
+  * [Summary of _relativity roots_](#summary-of-relativity-roots)
+    * [Relativity roots in the _home directory structure_](#relativity-roots-in-the-home-directory-structure)
+    * [Relativity roots in the _sandbox directory structure_](#relativity-roots-in-the-sandbox-directory-structure)
+* [Custom _relativity roots_](#custom-relativity-roots)
+
+
 # Introduction
 
 
-Exactly is designed to be good at testing programs that operate on files and directories -
+Exactly tries to be good at testing programs that operate on files and directories -
 creates, deletes, modifies or moves files, for example.
 
-One feature designed to accomplish this is executing the [act] phase -
-or the system under test -
+One feature designed to accomplish this is executing the [act] phase
+(the system under test)
 in a temporary sandbox directory, so that it will not pollute existing
 files and directories.
 
@@ -24,7 +37,7 @@ To accomplish this, it must be possible to refer to files in different
 locations.
 
 It helps a lot if paths used during the execution of a test case are absolute,
-since that makes it possible to use the
+since that makes it possible to use a
 path no matter what the current directory happens to be.
 
 On the other hand, paths in a test case file must not be absolute!
@@ -38,7 +51,7 @@ the test case file itself.
 
 > (There are tools to help with such situations, like GNU autotools, that
 can search-replace path identifiers with absolute paths.
-But Exactly helps to avoid the need for such a tool, when it comes to
+But Exactly tries to avoid to force the use of such a tool, when it comes to
 executing Exactly tests.)
 
 
