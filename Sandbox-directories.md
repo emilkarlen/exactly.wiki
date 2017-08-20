@@ -5,8 +5,10 @@
   * [Examples of using _act_](#examples-of-using-act)
 * [The _result_ directory](#the-result-directory)
   * [_result_ is a _relativity root_](#result-is-a-relativity-root)
+  * [Examples of using _result_](#examples-of-using-result)
 * [The _tmp_ directory](#the-tmp-directory)
   * [_tmp_ is a _relativity root_](#tmp-is-a-relativity-root)
+  * [Examples of using _tmp_](#examples-of-using-tmp)
 * [Keeping the sandbox for inspection](#keeping-the-sandbox-for-inspection)
 * [Summary of directories](#summary-of-directories)
 
@@ -165,6 +167,20 @@ _result_ is a _relativity root_ with the following properties:
 tells how to use these properties. 
 
 
+## Examples of using _result_
+
+
+Here, a custom tool is used to check that the output on stdout is the expected:
+
+    [act]
+    
+    my-system-under-test
+    
+    [assert]
+    
+    run my-custom-file-check @[EXACTLY_RESULT]@/stdout
+
+
 # The _tmp_ directory
 
 
@@ -181,6 +197,24 @@ _tmp_ is a _relativity root_ with the following properties:
 * Option: `--rel-tmp`
     
 * Name of symbol and env var: `EXACTLY_TMP`
+
+
+## Examples of using _tmp_
+
+
+Here, a custom tool is used to generate the expected output:
+
+    [act]
+    
+    my-system-under-test important-argument
+    
+    [before-assert]
+    
+    run my-generator-of-execpted-output important-argument @[EXACTLY_TMP]@/expected.txt
+    
+    [assert]
+    
+    stdout equals --rel-tmp expected.txt
 
 
 [Using _relativity roots_](Paths.md#using-relativity-roots)
