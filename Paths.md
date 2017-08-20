@@ -6,8 +6,6 @@ Handling of absolute and relative paths.
   * [Using _relativity roots_](#using--relativity-roots-)
     * [Default _relativity root_ of instructions](#default--relativity-root--of-instructions)
   * [Summary of _relativity roots_](#summary-of-relativity-roots)
-    * [Relativity roots in the _home directory structure_](#relativity-roots-in-the-home-directory-structure)
-    * [Relativity roots in the _sandbox directory structure_](#relativity-roots-in-the-sandbox-directory-structure)
 * [Custom _relativity roots_](#custom-relativity-roots)
 
 
@@ -62,16 +60,14 @@ Exactly uses a mechanism called _relativity roots_ to translate
 relative paths in the test case, to absolute paths during the
 execution of the test case.
 
-Anywhere a path argument is expected
-
-One of these relativity roots is the "act home" root.
+One of these relativity roots is the _act home_ root.
 This is where the [act]
 phase expects to find the program file that is tested.
 
 > Of course, this is relevant only if a program file is tested.
 If the test uses an "actor" that tests something else, this is irrelevant.
 
-"act home" is specified relative to the location of the test case file.
+_act home_ is specified relative to the location of the test case file.
 But during execution of the test case it is translated to an absolute path,
 so that the [act] phase can find it, no matter where the temporary sandbox
 is located.
@@ -87,11 +83,12 @@ Each relativity root has a corresponding
 
 The symbol and the environment variable have identical identifiers.
 
-The relativity root can be specified for each path instruction argument.
+The relativity root can be specified for each instruction argument
+that is a path.
 
-The following ways to supple the "act" relativity root for a file `my-file`
+The following ways to supple the _act_ relativity root for a file `my-file`
 are equivalent
-(the "act" root has, option "--rel-act" and identifier "EXACTLY_ACT"):
+(the _act_ root has, option "--rel-act" and identifier "EXACTLY_ACT"):
 
 `--rel-act my-file`
 
@@ -119,86 +116,16 @@ Check with each instruction to see if it uses a default relativity.
 ## Summary of _relativity roots_
 
 
-### Relativity roots in the _home directory structure_
+There are two "directory structures" that "contains" relativity roots:
 
-
-The _home directory structure_ is a place for files that should probably
-not be touched by a test. They are probably predefined - they exist before
-the execution of the test, and might be part of the source repository.
-
-The roots have default, but can be changed by instructions in the [conf] phase.
-
-After the [conf] phase, they cannot be changed.
-
-
-  * "act home"
-    
-    The directory where the [act] phase looks for the program file to test.
-  
-    Option: --rel-act-home
-    
-    Identifier: EXACTLY_ACT_HOME
-    
-    Default: the directory where the test case files is located
-    
-    Instruction to change: act-home
-    
-  * "case home"
-    
-    A place for predefined resources used in the test.
-     
-    Option: --rel-home
-    
-    Identifier: EXACTLY_HOME
-    
-    Default: the directory where the test case files is located
-    
-    Instruction to change: home
-
-
-### Relativity roots inside the _sandbox directory structure_
-
-
-The _sandbox directory structure_ is the temporary directories
-that are created for each execution of a test case.
-
-These roots cannot be changed by instructions.
-
-  * "act"
-    
-    The directory is the current directory when [setup] starts
-    (and remains so until it is changed by the `cd` instruction)
-  
-    Option: --rel-act
-    
-    Identifier: EXACTLY_ACT
-    
-  * "result"
-    
-    The directory where Exactly stores output from the [act] phase:
-    
-      * stdout
-      * stderr
-      * exitcode
-     
-    Option: --rel-result
-    
-    Identifier: EXACTLY_RESULT
-    
-  * "tmp"
-    
-    A directory that can be used for temporary files.
-    Exactly itself will not touch the contents of this directory.
-    
-    Option: --rel-tmp
-    
-    Identifier: EXACTLY_TMP
+* [_home directory_structure_](Home-directories.md#summary-of-directories)
+* [_sandbox directory_structure_](Sandbox-directories.md#summary-of-directories)
 
 
 # Custom _relativity roots_
 
 
-A symbol defined as a path constitutes a kind of custom relativity root.
+A symbol defined as a "path" constitutes a kind of custom relativity root.
 
 If the symbol MY_ROOT is defined as a path symbol, it may be used in the same way
 as the predefined path symbols:

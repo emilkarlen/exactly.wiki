@@ -1,27 +1,34 @@
 * [Introduction](#introduction)
-* [Populating the sandbox](#populating-the-sandbox)
-* [Predefined directories](#predefined-directories)
-* [Referring to the predefined directories]
-  (TODO t ex för att reffa filer m absoluta sökvägar, i de fall det testade programmet inte använder CWD)
-* [Symbols]
+  * [Relativity roots](#relativity-roots)
+* [The _act_ directory](#the-act-directory)
+  * [_act_ is a _relativity root_](#act-is-a-relativity-root)
+* [The _result_ directory](#the-result-directory)
+  * [_result_ is a _relativity root_](#result-is-a-relativity-root)
+* [The _tmp_ directory](#the-tmp-directory)
+  * [_tmp_ is a _relativity root_](#tmp-is-a-relativity-root)
 * [Keeping the sandbox for inspection](#keeping-the-sandbox-for-inspection)
+* [Summary of directories](#summary-of-directories)
 
 
 # Introduction
 
-A temporary sandbox directory structure is created
+
+The _sandbox directory structure_ (sandbox) is
+a set of temporary directories
+created
 for each execution of a test case.
-As soon as the test case is finished, the sandbox is deleted.
+As soon as the test case is finished, the directories are deleted.
+
+At the start of [setup], the current directory is changed to
+a directory inside the sandbox.
 
 The purpose of the sandbox is to avoid polluting 
 source files and directories.
 
-(The "sandbox" is kind of the opposite to the "home directories", that
-contains files that exist before the test is run, and that should not be polluted.)
-
-
-A directory inside this sandbox, called the "act" directory,
-is the current directory when the [setup] phase starts.
+> The _sandbox directory structure_ is kind of the opposite to the
+_home directory structure_, that
+contains files that exist before the test is executed,
+and that should not be altered by the test.
 
 
 For example, the following variant of `hello-world`, that writes
@@ -33,88 +40,128 @@ it's output to a given file, will not pollute any existing directory:
     
     [assert]
     
-    exitcode 0
-    
-    exists --file output.txt
-    
     contents output.txt equals <<EOF
     Hello, World!
     EOF
 
 
-# Populating the sandbox
+The sandbox is initially empty.
+
+Sometimes, this is just fine, as in the example above.
+But in other situations, it must be setup to an
+environment that the SUT / [act] phase or
+the test case implementation needs.
+For example:
+
+* Populate the current directory, or another directory,
+  with files and directories that the SUT / [act] phase should operate on,
+  and need to be able to modify
+  
+* Storage of generated files and directories that are needed by the
+  implementation the test case
+
+* Set the current directory
+
+The `cd` instruction sets the current directory,
+and a couple of other instructions are designed to populate
+the sandbox with files and directories:
+
+* `install`
+  Installs copies of existing files
+  The default is to install files from the _case home_ directory,
+  and to install them into the current directory.
+* `file`
+  Creates a file
+* `dir`
+  Creates a directory
+
+`run`, and the shell command instruction `$`,
+can be used to perform custom setup and custom assertions.
 
 
-The [setup] phase has some instructions for populating the sandbox
-with files and directories:
-
- * `file` PATH
- 
-   Makes a file (by default in the current directory).
-
- * `dir` PATH
- 
-   Makes a directory (by default in the current directory).
-   
- * `install` SOURCE [DESTINATION]
-
-   Installs existing files (by default from the "case home" directory).
-
-The `cd` instruction sets the current directory for following
-instructions and phases.
-So the current directory at the end of [setup] will be the
-current directory when [act] starts).
+## Relativity roots
 
 
-# Predefined directories
+There are three _relativity roots_ inside the sandbox.
+
+They are all fixed when [setup] starts - none of them can be changed.
+
+> A kind of [custom relativity root](#custom-relativity-roots)
+can be defined though, using a _symbol_.
 
 
-The sandbox has three directories that a test case can use:
-
- * `act`
- 
-   The current directory when [setup] starts.
-   It remains the current directory until changed by `cd`
-   
- * `result`
- 
-   This directory is initially empty.
-   It is populated when the [act] is executed with the following files
-   (with obvious contents):
-
-   * stderr
-   * stdout
-   * exitcode
-   
- * `tmp`
- 
-   A directory that is reserved for the writer of the test case.
-   It is guarantied to be empty when the test case starts.
- 
-The sandbox also contains other directories and files, but these are reserved
-for Exactly, and should not be touched.
+# The _act_ directory
 
 
-# Referring to the predefined directories
+This directory is the current directory when [setup] starts.
+This means that it will also be the current directory of the [act]
+phase - and all following phases - until it is changed by
+the `cd` instruction.
 
 
-Sometimes the absolute path of a file inside the sandbox is needed.
-But since directories in the sandbox are temporary, it is impossible to
-write a literal absolute path to such a file.
+## _act_ is a _relativity root_
 
-The solution that Exactly provides is to define a number of
-"relativity roots" together with options to specify which root a
-path is relative to:
 
-    --rel-tmp my-dir/my-file.txt
+_act_ is a _relativity root_ with the following properties:
+
+* Option: `--rel-act`
     
-The `--rel-tmp` option specifies that the following relative path
-is relative to the `tmp` directory inside the sandbox.
+* Name of symbol and env var: `EXACTLY_ACT`
 
-Exactly will replace the path with the absolute path of
-`my-dir/my-file.txt`
-   
 
+[Using _relativity roots_](Paths.md#using-relativity-roots)
+tells how to use these properties. 
+
+
+# The _result_ directory
+
+
+This directory is initially empty.
+It is populated when the [act] phase finishes with the following files
+(with obvious contents):
+  - stdout
+  - stderr
+  - exitcode
+
+A test case implementation is allowed to read these files,
+but not to modify them or the contents of the directory.
+Doing so might cause Exactly to misbehave.
+
+
+## _result_ is a _relativity root_
+
+
+_result_ is a _relativity root_ with the following properties:
+
+* Option: `--rel-result`
+    
+* Name of symbol and env var: `EXACTLY_RESULT`
+
+
+[Using _relativity roots_](Paths.md#using-relativity-roots)
+tells how to use these properties. 
+
+
+# The _tmp_ directory
+
+
+This directory is a place for temporary files used
+by the test case implementation.
+Exactly creates it, but after that does not touch it.
+
+
+## _tmp_ is a _relativity root_
+
+
+_tmp_ is a _relativity root_ with the following properties:
+
+* Option: `--rel-tmp`
+    
+* Name of symbol and env var: `EXACTLY_TMP`
+
+
+[Using _relativity roots_](Paths.md#using-relativity-roots)
+tells how to use these properties. 
 
 
 # Keeping the sandbox for inspection
@@ -124,7 +171,7 @@ Exactly can keep the sandbox, to let you
 inspect what files have been created and what they contain.
 
 This might be useful for debugging (either the program
-you are testing, or the test itself).
+you are testing, or the test case itself).
 
 The `--keep` option makes Exactly keep the sandbox.
 Instead of printing the result of the test, it prints
@@ -150,5 +197,39 @@ This is how it might look when running the test case above:
     /tmp/exactly-1strbro1/log
 
 
-`/tmp/exactly-1strbro1/act/` is the "act" directory that was
-the current directory when the [act] phase started.
+# Summary of directories
+
+
+* _act_
+
+  * Option: `--rel-act`
+      
+  * Name of symbol and env var: `EXACTLY_ACT`
+      
+  * Description: This is the current directory when
+    [setup] starts, and remains the current directory
+    until it is changed with the `cd` instruction.
+
+* _result_
+
+  * Option: `--rel-result`
+      
+  * Name of symbol and env var: `EXACTLY_RESULT`
+      
+  * Description: This directory is initially empty.
+    It is populated when the [act] phase finishes with the following files
+    (with obvious contents):
+
+    - stdout
+    - stderr
+    - exitcode
+
+* _tmp_
+
+  * Option: `--rel-tmp`
+      
+  * Name of symbol and env var: `EXACTLY_TMP`
+      
+  * Description: This directory is a place for temporary files used
+    by the test case implementation.
+    Exactly creates it, but after that does not touch it.

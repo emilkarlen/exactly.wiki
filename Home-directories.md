@@ -1,4 +1,5 @@
 * [Introduction](#introduction)
+  * [Relativity roots](#relativity-roots)
 * [The _act home_ directory](#the-act-home-directory)
   * [_act home_ is a _relativity root_](#act-home-is-a-relativity-root)
   * [Examples](#examples)
@@ -23,13 +24,23 @@ For example:
  
    An executable program file, or a source file, e.g.
    
- * Directories and files that serve as "input" to the SUT
+ * Files and directories that serve as "input" to the SUT
  
  * Helper program for setting up the environment for the SUT,
    or implementations of custom assertions
 
 
-There are two _relativity roots_ inside the HDS. Both of them defaults to the
+> The _home directory structure_ is kind of the opposite to the
+_sandbox directory structure_, that
+contains temporary files that might be altered by the test.
+
+
+## Relativity roots
+
+
+There are two _relativity roots_ inside the HDS.
+
+Both of them defaults to the
 directory that contains the test case file.
 But they can both be changed by the [conf] phase.
 But after that, their values will not change.
