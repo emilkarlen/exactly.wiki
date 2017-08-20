@@ -2,6 +2,7 @@
   * [Relativity roots](#relativity-roots)
 * [The _act_ directory](#the-act-directory)
   * [_act_ is a _relativity root_](#act-is-a-relativity-root)
+  * [Examples of using _act_](#examples-of-using-act)
 * [The _result_ directory](#the-result-directory)
   * [_result_ is a _relativity root_](#result-is-a-relativity-root)
 * [The _tmp_ directory](#the-tmp-directory)
@@ -111,6 +112,28 @@ _act_ is a _relativity root_ with the following properties:
 
 [Using _relativity roots_](Paths.md#using-relativity-roots)
 tells how to use these properties. 
+
+
+## Examples of using _act_
+
+
+Here, the [setup] phase creates a file with contents that should be modified by the SUT:
+
+    [setup]
+    
+    file file-to-modify.txt <<EOF
+    a b
+    EOF
+    
+    [act]
+    
+    $ my-convert-to-uppercase-tool file-to-modify.txt
+    
+    [assert]
+    
+    contents file-to-modify.txt equals <<EOF
+    A B
+    EOF
 
 
 # The _result_ directory
