@@ -2,11 +2,11 @@
   * [Relativity roots](#relativity-roots)
 * [The _act home_ directory](#the-act-home-directory)
   * [_act home_ is a _relativity root_](#act-home-is-a-relativity-root)
-  * [Examples](#examples)
+  * [Examples of using _act home_](#examples-of-using-act-home)
   * [Changing _act home_](#changing-act-home)
 * [The _case home_ directory](#the-case-home-directory)
   * [_case home_ is a _relativity root_](#case-home-is-a-relativity-root)
-  * [Examples](#examples)
+  * [Examples of using _case home_](#examples-of-using-case-home)
   * [Changing _case home_](#changing-case-home)
 * [Summary of directories](#summary-of-directories)
  
@@ -73,7 +73,7 @@ _act home_ is a _relativity root_ with the following properties:
 tells how to use these properties. 
 
 
-## Examples
+## Examples of using _act home_
 
 
 In the test case below, `my-system-under-test` is expected to be found
@@ -152,7 +152,7 @@ _case home_ is a _relativity root_ with the following properties:
 tells how to use these properties. 
 
 
-## Examples
+## Examples of using _case home_
 
 
 `install` in the [setup] phase assumes that the SOURCE argument is
