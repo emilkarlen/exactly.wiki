@@ -3,6 +3,8 @@
   * [A symbol must be defined only once](#a-symbol-must-be-defined-once)
   * [Symbol values are hard coded](#symbol-values-are-hard-coded)
 * [Referencing symbols](#referencing-symbols)
+  * [References using special syntax](#references-using-special-syntax)
+  * [References using the plain symbol name](#references-using-the-plain-symbol-name)
   * [References in files](#references-in-files)
 * [Types](#types)
 
@@ -13,7 +15,7 @@
 A _symbol_ is a named constant,
 useful for defining a value once,
 and then refer to it from multiple places.
-Just like ordinary variables and constants.
+Just like ordinary variables and constants in a programming language.
 
 
     [setup]
@@ -59,6 +61,10 @@ _NAME_ must consist of alphanumeric characters and underscore.
 
 > The possibility to have a digit as the first character of a symbol name
 might be removed in the future.
+
+
+> All symbol names in this document are upper case.
+The reason for this is to clarity.
 
 
 ## A symbol must be defined only once
@@ -118,13 +124,15 @@ where the name is unambiguous.
 
 @[_NAME_]@ might appear as a naked expression, or inside double quotes ("):
 
-    def string MY_SYMBOL     = "my value"
+    def string MY_SYMBOL      = "my value"
     
-    def string MY_2ND_SYMBOL = @[MY_SYMBOL]@
+    def string MY_2ND_SYMBOL  = @[MY_SYMBOL]@
     
-    def string MY_3RD_SYMBOL = "@[MY_2ND_SYMBOL]@ and some more"
+    def string MY_3RD_SYMBOL  = "@[MY_2ND_SYMBOL]@ and some more"
+
+    def list   MY_LIST_SYMBOL = @[MY_SYMBOL]@ "@[MY_SYMBOL]@ and some more text"
     
-    run my-prog @[MY_SYMBOL]@ "first, then @[MY_SYMBOL]@, then last"
+    run my-prog @[MY_SYMBOL]@ "then @[MY_SYMBOL]@" "then last"
 
 Strings within single quotes (') are literary:
 
@@ -140,13 +148,47 @@ that would prevent using strings of the form "@[...]@" in tests.
 
 ## References using the plain symbol name
 
-- --rel SYM
-- --selection FILE-MATCHER
-- --transformation FILE-TRANSFORMER
-- any line : matches LINE-MATCHER
 
-There is additional [special syntax](#special-syntax-for-references-to-path-symbols)
-for references to `path` type symbols.
+The plain symbol name is used in contexts
+where the name is unambiguous:
+
+
+### `path` values
+
+
+The "relativity" option `--rel` takes a plain symbol name as argument:
+
+    def path DIR_WITH_FILES_FOR_EXPECTED_CONTENTS = ...
+    
+    ...
+    
+    stdout equals --file --rel DIR_WITH_FILES_FOR_EXPECTED_CONTENTS stdout.txt
+
+
+### Values of logic types
+
+
+The following types are "logic" types:
+
+  - `line-matcher`
+  - `file-matcher`
+  - `file-transformer`
+
+Values of these types are always referred using the plain symbol name,
+since all context where such values are used are unambiguous:
+
+    def line-matcher     MY_LINE_MATCHER     = ...
+    def file-matcher     MY_FILE_MATCHER     = ...
+    def file-transformer MY_FILE_TRANSFORMER = ...
+
+    ...
+    
+    contents     my-output-file.txt  any line : matches MY_LINE_MATCHER
+    
+    dir-contents my-output-dir       --selection MY_FILE_MATCHER  num-files = 1
+    
+    contents     my-output-file.txt  --transformation MY_FILE_TRANSFORMER  num-lines = 2
+    
 
 ## References in files
 
