@@ -1,6 +1,7 @@
 * [line-matcher](#line-matcher)
 * [file-matcher](#file-matcher)
 * [file-transformer](#file-transformer)
+  * [The "transform" instruction](#The-transform-instruction)
 
 Logic type values are pure functions
 as found in most programming languages.
@@ -135,6 +136,22 @@ in the same way as shell pipes:
     def file-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
     contents actual-file.txt --transformation TIMESTAMP_LINES equals <<EOF
+    start TIMESTAMP
+    stop  TIMESTAMP
+    EOF
+
+
+## The "transform" instruction
+
+
+The "transform" instruction stores the result of a transformation
+in a file:
+
+    def file-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
+
+    transform --rel-result stdout expected-timestamps-in-stdout.txt TIMESTAMP_LINES
+    
+    contents expected-timestamps-in-stdout.txt equals <<EOF
     start TIMESTAMP
     stop  TIMESTAMP
     EOF
