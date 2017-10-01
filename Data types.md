@@ -1,4 +1,3 @@
-* [Introduction](#introduction)
 * [string](#string)
   * [Syntax of string values](#syntax-of-string-values)
   * [Cast to string](#cast-to-string)
@@ -8,7 +7,9 @@
   * [Special syntax for references to path symbols](#special-syntax-for-references-to-path-symbols)
 
 
-# Introduction
+Data type values are simple dumb constants
+as found in most programming languages -
+just data - no behaviour.
 
 
 # string
@@ -95,9 +96,16 @@ A _list_ value is a sequence of elements that are all strings.
 
 It is useful for arguments to the SUT, or the `run` instruction:
 
+
+    [def]
+    
+    def list MORE_SUT_ARGUMENTS         = first second "third element"  
+    
+    def list CUSTOM_ASSERTION_ARGUMENTS = arg1 arg2
+
     [act]
     
-    my-system-under-test "first argument" @[MORE_ARGUMENTS]@
+    my-system-under-test "initial argument" @[MORE_SUT_ARGUMENTS]@
 
     [assert]
     
@@ -111,8 +119,6 @@ A list is defined by listing the elements separated by space:
 
     def list MY_LIST = value1 "value 2" @[SYMBOL]@
     
-Symbol references to path values are automatically casted to string values.
-
 Symbol references to list values are concatenated,
 unless they appear in a string:
 
@@ -123,6 +129,8 @@ unless they appear in a string:
     def list FIVE_ELEM_LIST  = @[TWO_ELEM_LIST]@ @[THREE_ELEM_LIST]@
     
     def list FOUR_ELEM_LIST  = "the @[TWO_ELEM_LIST]@" @[THREE_ELEM_LIST]@
+
+Symbol references to path values are automatically casted to string values.
 
 
 # path
