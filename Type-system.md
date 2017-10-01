@@ -49,4 +49,4 @@ as found in most programming languages.
  <dd>Helps to write assertions on transformed versions of files.</dd>
 </dl>
 
-[Data types](Data%20types.md) and [Logic types](Logic%20types.md) are described separately.
+[Data types](Data-types.md) and [Logic types](Logic-types.md) are described separately.

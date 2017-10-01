@@ -222,12 +222,12 @@ Every symbol is given a type when it is defined.
 
 There are two categories of types.
 
-[Data types](Data types.md) are ordinary values:
+[Data types](Data-types.md) are ordinary values:
   - `string`
   - `list`
   - `path`
 
-[Logic types](Logic types.md) are different kinds of functionality:
+[Logic types](Logic-types.md) are different kinds of functionality:
   - `line-matcher`
   - `file-matcher`
   - `file-transformer`
