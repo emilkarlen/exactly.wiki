@@ -2,6 +2,8 @@
 * [file-matcher](#file-matcher)
 * [file-transformer](#file-transformer)
   * [The "transform" instruction](#The-transform-instruction)
+  * [Builtin file-transformer symbols](#Builtin-file-transformer-symbols)
+
 
 Logic type values are pure functions
 as found in most programming languages.
@@ -154,4 +156,24 @@ in a file:
     contents expected-timestamps-in-stdout.txt equals <<EOF
     start TIMESTAMP
     stop  TIMESTAMP
+    EOF
+
+
+## Builtin file-transformer symbols
+
+
+Exactly has some builtin symbols.
+One of these is `EXACTLY_TEST_CASE_DIRS_REPLACEMENT`,
+which replaces absolute paths of test case directories
+with corresponding string constants.
+
+
+    [act]
+    
+    $ echo $PWD
+
+    [assert]
+            
+    stdout --transformation EXACTLY_TEST_CASE_DIRS_REPLACEMENT equals <<EOF
+    EXACTLY_ACT
     EOF
