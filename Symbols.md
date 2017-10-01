@@ -6,7 +6,6 @@
   * [References using special syntax](#references-using-special-syntax)
   * [References using the plain symbol name](#references-using-the-plain-symbol-name)
   * [References in files](#references-in-files)
-* [Types](#types)
 
 
 # Introduction
@@ -55,7 +54,7 @@ _TYPE_ is one of
   - `file-matcher`
   - `file-transformer`
 
-What _VALUE_ is depends on _TYPE_ (more info on types [here](#types)).
+What _VALUE_ is depends on _TYPE_ (more info on types [here](Type-system.md)).
 
 _NAME_ must consist of alphanumeric characters and underscore.
 
@@ -211,24 +210,3 @@ Symbol references will **not** be substituted in "my-predefined-file.txt":
     [assert]
     
     stdout equals my-predefined-file.txt
-
-
-# Types
-
-
-Exactly has a type system to support writing tests.
-
-Every symbol is given a type when it is defined.
-
-There are two categories of types.
-
-[Data types](Data-types.md) are ordinary values:
-  - `string`
-  - `list`
-  - `path`
-
-[Logic types](Logic-types.md) are different kinds of functionality:
-  - `line-matcher`
-  - `file-matcher`
-  - `file-transformer`
-
