@@ -87,7 +87,19 @@ Help on configuration of suites is available via
 
     > exactly help suite conf
 
+
+The `--suite` command line option runs an individual test case
+with configuration from a given suite:
+
+
+    > exactly --suite my-test.suite my-test.case
+    
+
+The test case does not need to be part of the suite.
+
+
 # Help
+
 
 An overview of suite functionality is available via
 
