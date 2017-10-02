@@ -5,6 +5,7 @@
 * [list](#list)
 * [path](#path)
   * [Special syntax for references to path symbols](#special-syntax-for-references-to-path-symbols)
+  * [Strings as integers](#Strings-as-integers)
 
 
 Data type values are simple dumb constants
@@ -89,6 +90,21 @@ or with an explicit relativity
     exists --rel-act @[MY_FILE_IN_MY_DIR]@
 
 
+## Strings as integers
+
+
+The string type is used for values with no corresponding type.
+
+For example, as integers:
+
+
+    def string EXIT_ERROR = 2
+    
+    [assert]
+    
+    exitcode @[EXIT_ERROR]@
+
+ 
 # list
 
 
