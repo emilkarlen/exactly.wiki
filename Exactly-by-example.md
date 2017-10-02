@@ -208,7 +208,7 @@ And the way to test this is to tell Exactly to replace occurrences of these valu
 
     [assert]
     
-    stdout --transformation EXACTLY_TEST_CASE_DIRS_REPLACEMENT equals <<EOF
+    stdout --transformation REPLACE_TEST_CASE_DIRS equals <<EOF
     EXACTLY_ACT
     EOF
 

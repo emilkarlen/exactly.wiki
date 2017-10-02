@@ -163,7 +163,7 @@ in a file:
 
 
 Exactly has some builtin symbols.
-One of these is `EXACTLY_TEST_CASE_DIRS_REPLACEMENT`,
+One of these is `REPLACE_TEST_CASE_DIRS`,
 which replaces absolute paths of test case directories
 with corresponding string constants.
 
@@ -174,6 +174,6 @@ with corresponding string constants.
 
     [assert]
             
-    stdout --transformation EXACTLY_TEST_CASE_DIRS_REPLACEMENT equals <<EOF
+    stdout --transformation REPLACE_TEST_CASE_DIRS equals <<EOF
     EXACTLY_ACT
     EOF
