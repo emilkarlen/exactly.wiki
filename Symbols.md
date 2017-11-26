@@ -186,7 +186,7 @@ since all context where such values are used are unambiguous:
     
     dir-contents my-output-dir       --selection MY_FILE_MATCHER  num-files = 1
     
-    contents     my-output-file.txt  --transformation MY_FILE_TRANSFORMER  num-lines = 2
+    contents     my-output-file.txt  --transformed MY_FILE_TRANSFORMER  num-lines = 2
     
 
 ## References in files
