@@ -106,7 +106,7 @@ The path argument is relative the current _act home_:
 
     [conf]
     
-    act-home ../bin
+    act-home = ../bin
     
     [act]
     
@@ -218,7 +218,7 @@ The path argument is relative the current _case home_:
 
     [conf]
     
-    home resources/
+    home = resources/
     
     [setup]
         

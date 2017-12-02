@@ -175,14 +175,16 @@ it just displays some of Exactly's functionality.)
     # This test case must be SKIPed, since it doesn't make sense.
     # It just displays some instructions and how they might could be used.
     
-    status SKIP
+    status = SKIP
     
     
-    act-home ../..
+    act-home = ../..
+    
     # "act home" is one of the directories in the home directory structure
     # it tells where the program run by [act] is located.
     
-    home ..
+    home = ..
+    
     # "case home" is one of the directories in the home directory structure
     # it is the default location for predefined resources referenced from a test
     
@@ -258,6 +260,8 @@ it just displays some of Exactly's functionality.)
     contents another-file.txt --transformed REPLACE_TEST_CASE_DIRS equals --file expected-content.txt
     
     exists --dir actual-file
+    
+    dir-contents sql-dir --selection ( ! name *.sql ) empty 
     
     cd this-dir-is-where-we-should-be-for-the-following-assertions
     

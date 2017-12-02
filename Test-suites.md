@@ -71,9 +71,9 @@ A suite can configure how the test cases within it should be executed:
 
     [conf]
 
-    preprocessor /bin/m4 -P
+    preprocessor = m4 -P
 
-    actor /bin/bash
+    actor        = /bin/bash
 
     [cases]
 

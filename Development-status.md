@@ -10,6 +10,6 @@ Comments are welcome!
 Some features that might be built:
 
 * logging and verbose output (for tracking execution of a test case)
-* access to environment variables in the SUT command line and instructions
-* control flow within phases (perhaps most useful in the "cleanup" phase)
-* builtin preprocessor
+* file inclusion
+* macro definitions
+

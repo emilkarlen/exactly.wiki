@@ -105,7 +105,7 @@ Let's say you want to be sure that nothing is output on stderr:
 
     [conf]
 
-    actor --file python
+    actor = --file python
 
     [act]
 
@@ -505,7 +505,7 @@ If it's relative, as in:
 
     [conf]
     
-    home ..
+    home = ..
     
 
 then the path is relative the current home directory.
@@ -515,7 +515,7 @@ Or it is absolute:
 
     [conf]
     
-    home /bin 
+    home = /bin 
 
     [act]
     
@@ -557,7 +557,7 @@ You can skip a test by setting its "status" to SKIP:
 
     [conf]
     
-    status SKIP
+    status = SKIP
     
     ... 
 
@@ -572,7 +572,7 @@ If you know a test is failing, but this is what is expected, you can mark is an 
 
     [conf]
 
-    status FAIL
+    status = FAIL
 
     ...
 
