@@ -175,7 +175,7 @@ it just displays some of Exactly's functionality.)
     # This test case must be SKIPed, since it doesn't make sense.
     # It just displays some instructions and how they might could be used.
     
-    mode SKIP
+    status SKIP
     
     
     act-home ../..

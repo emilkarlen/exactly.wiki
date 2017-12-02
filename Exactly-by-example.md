@@ -552,12 +552,12 @@ If the file ``my-suite.suite`` contains this text, then `Exactly` can run it:
 # Skipping test cases, and expecting failure
 
 
-You can skip a test by setting its "mode" to SKIP:
+You can skip a test by setting its "status" to SKIP:
 
 
     [conf]
     
-    mode SKIP
+    status SKIP
     
     ... 
 
@@ -572,7 +572,7 @@ If you know a test is failing, but this is what is expected, you can mark is an 
 
     [conf]
 
-    mode XFAIL
+    status FAIL
 
     ...
 
@@ -581,4 +581,3 @@ If this is `failing-test.case`:
 
     $ exactly failing-test.case
     XFAIL
-
