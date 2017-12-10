@@ -52,7 +52,7 @@ _TYPE_ is one of
   - `path`
   - `line-matcher`
   - `file-matcher`
-  - `file-transformer`
+  - `lines-transformer`
 
 What _VALUE_ is depends on _TYPE_ (more info on types [here](Type-system.md)).
 
@@ -171,14 +171,14 @@ The following types are "logic" types:
 
   - `line-matcher`
   - `file-matcher`
-  - `file-transformer`
+  - `lines-transformer`
 
 Values of these types are always referred using the plain symbol name,
 since all context where such values are used are unambiguous:
 
-    def line-matcher     MY_LINE_MATCHER     = ...
-    def file-matcher     MY_FILE_MATCHER     = ...
-    def file-transformer MY_FILE_TRANSFORMER = ...
+    def line-matcher      MY_LINE_MATCHER      = ...
+    def file-matcher      MY_FILE_MATCHER      = ...
+    def lines-transformer MY_LINES_TRANSFORMER = ...
 
     ...
     
@@ -186,7 +186,7 @@ since all context where such values are used are unambiguous:
     
     dir-contents my-output-dir       --selection MY_FILE_MATCHER  num-files = 1
     
-    contents     my-output-file.txt  --transformed MY_FILE_TRANSFORMER  num-lines = 2
+    contents     my-output-file.txt  --transformed MY_LINES_TRANSFORMER  num-lines = 2
     
 
 ## References in files

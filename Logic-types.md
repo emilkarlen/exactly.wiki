@@ -1,8 +1,8 @@
 * [line-matcher](#line-matcher)
 * [file-matcher](#file-matcher)
-* [file-transformer](#file-transformer)
+* [lines-transformer](#lines-transformer)
   * [The "transform" instruction](#The-transform-instruction)
-  * [Builtin file-transformer symbols](#Builtin-file-transformer-symbols)
+  * [Builtin lines-transformer symbols](#Builtin-lines-transformer-symbols)
 
 
 Logic type values are pure functions
@@ -90,10 +90,10 @@ Using symbols may improve readability:
     dir-contents actual-dir  --selection IS_OUT_FILE  num-files = 1
 
 
-# file-transformer
+# lines-transformer
 
 
-A file-transformer gives a transformed version of a file.
+A lines-transformer transforms a sequence of new-line separated text lines, e.g. the contents of a file.
 
 The file that the transformer is applied to is not modified.
 
@@ -101,11 +101,11 @@ The file that the transformer is applied to is not modified.
     contents actual-file.txt --transformed select ( regex ^OK$ || regex ^ERROR$ )  num-lines = 1
 
 
-A file-transformer may be assigned to a symbol,
+A lines-transformer may be assigned to a symbol,
 so that the code above becomes:
 
 
-    def file-transformer SELECT_RESULT_LINES = select regex ^OK$ || regex ^ERROR$
+    def lines-transformer SELECT_RESULT_LINES = select regex ^OK$ || regex ^ERROR$
     
     contents actual-file.txt --transformed SELECT_RESULT_LINES  num-lines = 1
 
@@ -118,7 +118,7 @@ So symbols may again be used to improve readability:
     def line-matcher     IS_ERROR_LINE       = regex ^ERROR$
     def line-matcher     IS_RESULT_LINE      = IS_OK_LINE || IS_ERROR_LINE
 
-    def file-transformer SELECT_RESULT_LINES = select IS_RESULT_LINE
+    def lines-transformer SELECT_RESULT_LINES = select IS_RESULT_LINE
     
     contents actual-file.txt --transformed SELECT_RESULT_LINES  num-lines = 1
 
@@ -131,11 +131,11 @@ that are not result lines:
     contents actual-file.txt --transformed select ! IS_RESULT_LINE  num-lines > 0
 
 
-file-transformers may be combined using sequencing/composition
+lines-transformers may be combined using sequencing/composition
 in the same way as shell pipes:
 
 
-    def file-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
+    def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
     contents actual-file.txt --transformed TIMESTAMP_LINES equals <<EOF
     start TIMESTAMP
@@ -149,7 +149,7 @@ in the same way as shell pipes:
 The "transform" instruction stores the result of a transformation
 in a file:
 
-    def file-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
+    def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
     transform --rel-result stdout expected-timestamps-in-stdout.txt TIMESTAMP_LINES
     
@@ -159,7 +159,7 @@ in a file:
     EOF
 
 
-## Builtin file-transformer symbols
+## Builtin lines-transformer symbols
 
 
 Exactly has some builtin symbols.
