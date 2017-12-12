@@ -55,7 +55,7 @@ Using symbols may improve readability:
 A file-matcher matches a file:
 
 
-    dir-contents actual-dir  --selection name '*.out'  num-files = 1
+    dir-contents actual-dir  --selection name '*.out'  num-files == 1
 
     
 `name '*.out'` is a file-matcher used by this variant of the "dir-contents" instruction.
@@ -65,7 +65,7 @@ so that the code above becomes:
 
     def file-matcher IS_OUT_FILE = name '*.out'
     
-    dir-contents actual-dir  --selection IS_OUT_FILE  num-files = 1
+    dir-contents actual-dir  --selection IS_OUT_FILE  num-files == 1
 
 
 file-matchers may be combined and negated using logic operators
@@ -77,7 +77,7 @@ file-matchers may be combined and negated using logic operators
 This, together with the `type` matcher may improve the assertion:
 
 
-    dir-contents actual-dir  --selection type file && name '*.out'  num-files = 1
+    dir-contents actual-dir  --selection type file && name '*.out'  num-files == 1
 
 
 Using symbols may improve readability:
@@ -87,7 +87,7 @@ Using symbols may improve readability:
     def file-matcher IS_OUT_FILE_NAME = name '*.out'
     def file-matcher IS_OUT_FILE      = IS_REGULAR_FILE && IS_OUT_FILE_NAME
     
-    dir-contents actual-dir  --selection IS_OUT_FILE  num-files = 1
+    dir-contents actual-dir  --selection IS_OUT_FILE  num-files == 1
 
 
 # lines-transformer
@@ -98,7 +98,7 @@ A lines-transformer transforms a sequence of new-line separated text lines, e.g.
 The file that the transformer is applied to is not modified.
 
 
-    contents actual-file.txt --transformed select ( regex ^OK$ || regex ^ERROR$ )  num-lines = 1
+    contents actual-file.txt --transformed select ( regex ^OK$ || regex ^ERROR$ )  num-lines == 1
 
 
 A lines-transformer may be assigned to a symbol,
@@ -107,7 +107,7 @@ so that the code above becomes:
 
     def lines-transformer SELECT_RESULT_LINES = select regex ^OK$ || regex ^ERROR$
     
-    contents actual-file.txt --transformed SELECT_RESULT_LINES  num-lines = 1
+    contents actual-file.txt --transformed SELECT_RESULT_LINES  num-lines == 1
 
 
 The "select" transformer uses line-matchers to select lines.
@@ -120,13 +120,13 @@ So symbols may again be used to improve readability:
 
     def lines-transformer SELECT_RESULT_LINES = select IS_RESULT_LINE
     
-    contents actual-file.txt --transformed SELECT_RESULT_LINES  num-lines = 1
+    contents actual-file.txt --transformed SELECT_RESULT_LINES  num-lines == 1
 
 
 With the definitions above, we can add an assertion on the lines
 that are not result lines:
 
-    contents actual-file.txt --transformed select IS_RESULT_LINE    num-lines = 1
+    contents actual-file.txt --transformed select IS_RESULT_LINE    num-lines == 1
 
     contents actual-file.txt --transformed select ! IS_RESULT_LINE  num-lines > 0
 

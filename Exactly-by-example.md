@@ -38,7 +38,7 @@ You can do this by writing a test case file, located in the same directory as yo
     Hello, World!
     EOF
 
-    exitcode 0
+    exitcode == 0
 
 
 If the file `hello-world.case` contains this text, you can execute the test:
@@ -59,7 +59,7 @@ Maybe you prefer to have the expected output in a separate file:
 
     stdout equals hello-world-output.txt
 
-    exitcode 0
+    exitcode == 0
 
 
 If `hello-world-output.txt` is found in the same directory as the test case file, and contains the expected output,
@@ -81,7 +81,7 @@ Maybe you are only interested in that the output contains the word 'Hello'
 
     stdout contains 'Hello'
 
-    exitcode 0
+    exitcode == 0
 
 
 Let's say you want to be sure that nothing is output on stderr:
@@ -97,7 +97,7 @@ Let's say you want to be sure that nothing is output on stderr:
 
     stderr empty
     
-    exitcode 0
+    exitcode == 0
 
 
 ## Testing a source file

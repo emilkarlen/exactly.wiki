@@ -21,7 +21,7 @@ Here is a test case with a bash script:
     
     [assert]
     
-    exitcode 0
+    exitcode == 0
     
     stdout equals <<EOF
     sh
@@ -96,7 +96,7 @@ A test suite can specify which actor to use for every test case in it.
     
     [assert]
     
-    exitcode 0
+    exitcode == 0
     
     stdout equals <<EOF
     hello

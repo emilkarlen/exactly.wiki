@@ -91,7 +91,7 @@ helloworld
 
 [assert]
 
-exitcode 0
+exitcode == 0
 
 stdout equals &lt;&lt;EOF
 Hello, World!
@@ -109,7 +109,7 @@ the outcome of the test case.
 </p></dd></dl></section></section><section class="toc" id="custom.test-case.spec.file-syntax"><header><h3>Test case file syntax</h3></header><section class="toc" id="custom.test-case.spec.file-syntax.phases"><header><h4>Phases</h4></header><p>"[NAME]" on a single line declares the start of phase NAME.<br>This line marks the start the "assert" phase, for example:</p><pre>[assert]
 </pre><p>The following lines will belong to this phase.</p><p>File contents before the first phase declaration belong to the default phase, which is [act].</p><p>The order of the different phases in the test case file is irrelevant. The phases are always executed in the same order, regardless of the order they appear in the test case file.</p><p>A phase can be declared more than once.<br>Contents of multiple declarations are merged, and executed in the order it appears in the file.<br>Here, "exitcode" is executed before "stderr":</p><pre>[assert]
 
-exitcode 0
+exitcode == 0
 
 [act]
 

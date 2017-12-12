@@ -26,7 +26,7 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
 
     [assert]
 
-    exitcode 0
+    exitcode == 0
 
     stdout equals <<EOF
     expected@email.org
@@ -140,7 +140,7 @@ This can be used to inspect the outcome of the "setup" phase, e.g.
 
     [assert]
 
-    exitcode 0
+    exitcode == 0
 
 The `act` directory is the current directory when the test runs.
 The `file` instruction has put the file `my-file.txt` there:
