@@ -257,7 +257,7 @@ it just displays some of Exactly's functionality.)
     
     contents a-second-file.txt ! empty
     
-    contents another-file.txt --transformed REPLACE_TEST_CASE_DIRS equals --file expected-content.txt
+    contents another-file.txt --transformed-by REPLACE_TEST_CASE_DIRS equals --file expected-content.txt
     
     exists --dir actual-file
     
