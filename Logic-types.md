@@ -1,7 +1,7 @@
 * [line-matcher](#line-matcher)
 * [file-matcher](#file-matcher)
 * [lines-transformer](#lines-transformer)
-  * [The "transform" instruction](#The-transform-instruction)
+  * [The "file" instruction](#The-file-instruction)
   * [Builtin lines-transformer symbols](#Builtin-lines-transformer-symbols)
 
 
@@ -143,15 +143,16 @@ in the same way as shell pipes:
     EOF
 
 
-## The "transform" instruction
+## The "file" instruction
 
 
-The "transform" instruction stores the result of a transformation
-in a file:
+The "file" instruction can create a file that is a transformed variant
+of an existing file:
 
     def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
-    transform --rel-result stdout expected-timestamps-in-stdout.txt TIMESTAMP_LINES
+    file expected-timestamps-in-stdout.txt = --transformed-by TIMESTAMP_LINES
+                                             --file --rel-result stdout
     
     contents expected-timestamps-in-stdout.txt equals <<EOF
     start TIMESTAMP
