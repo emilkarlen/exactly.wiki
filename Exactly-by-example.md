@@ -109,8 +109,27 @@ transformed before you can apply your assertion:
            every line : matches regex "^WORLD!$"
 
 
+A transformation is only applied for the purpose of the assertion,
+it does not modify the transformed file.
+So both of the following assertions on stdout will pass:
+
+
+    [act]
+
+    hello-world
+
+    [assert]
+
+    stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+           every line : matches regex "^WORLD!$"
+
+    stdout equals <<EOF
+    Hello, World!
+    EOF
+
+
 To be able to reuse a transformer, or just to make the test
-more readable, you may define a "symbol" for the transformer:
+more readable, you may define a "symbol" for it:
 
 
     [act]
@@ -125,9 +144,26 @@ more readable, you may define a "symbol" for the transformer:
            every line : matches regex "^WORLD!$"
 
 
+The same can be done with "line matchers":
+
+
+    [act]
+
+    hello-world
+
+    [assert]
+
+    def lines-transformer MY_TRANSFORMER  = TO_UPPER_CASE | replace '^HELLO, ' ''
+
+    def line-matcher      MY_LINE_MATCHER = regex ^WORLD!$
+
+    stdout --transformed-by MY_TRANSFORMER
+           every line : matches MY_LINE_MATCHER
+
+
 The contents of `stderr`, and also arbitrary files may be checked the same way as `stdout`.
 
-And to make the assertions clearer, you can put the definition of the transformer to
+And to make the assertions clearer, you can put the symbol definitions in
 a different phase:
 
 
@@ -137,13 +173,15 @@ a different phase:
 
     [before-assert]
 
-    def lines-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
+    def lines-transformer MY_TRANSFORMER  = TO_UPPER_CASE | replace '^HELLO, ' ''
+
+    def line-matcher      MY_LINE_MATCHER = regex ^WORLD!$
 
     [assert]
 
     contents output.txt
              --transformed-by MY_TRANSFORMER
-             every line : matches regex "^WORLD!$"
+             every line : matches MY_LINE_MATCHER
 
     stderr empty
 
@@ -161,13 +199,15 @@ in the test case file does not determine the order in which they are executed.
 
     contents output.txt
              --transformed-by MY_TRANSFORMER
-             every line : matches regex "^WORLD!$"
+             every line : matches MY_LINE_MATCHER
 
     stderr empty
 
     [before-assert]
 
-    def lines-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
+    def lines-transformer MY_TRANSFORMER  = TO_UPPER_CASE | replace '^HELLO, ' ''
+
+    def line-matcher      MY_LINE_MATCHER = regex ^WORLD!$
 
 
 ## Testing a source file
