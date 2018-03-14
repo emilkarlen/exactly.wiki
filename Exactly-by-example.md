@@ -57,7 +57,7 @@ Maybe you prefer to have the expected output in a separate file:
 
     [assert]
 
-    stdout equals hello-world-output.txt
+    stdout equals --file hello-world-output.txt
 
     exitcode == 0
 
@@ -79,12 +79,11 @@ Maybe you are only interested in that the output contains the word 'Hello'
 
     [assert]
 
-    stdout contains 'Hello'
-
-    exitcode == 0
+    stdout any line : matches regex 'Hello'
 
 
-Let's say you want to be sure that nothing is output on stderr:
+The output from `hello-world` should also satisfy the stronger assertion that _every_
+line contains 'Hello':
 
 
     [act]
@@ -93,11 +92,82 @@ Let's say you want to be sure that nothing is output on stderr:
 
     [assert]
 
-    stdout contains 'Hello'
+    stdout every line : matches regex 'Hello'
+
+
+Sometimes the output from a program needs to be
+transformed before you can apply your assertion:
+
+
+    [act]
+
+    hello-world
+
+    [assert]
+
+    stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+           every line : matches regex "^WORLD!$"
+
+
+To be able to reuse a transformer, or just to make the test
+more readable, the transformer may define a "symbol":
+
+
+    [act]
+
+    hello-world
+
+    [assert]
+
+    def lines-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
+
+    stdout --transformed-by MY_TRANSFORMER
+           every line : matches regex "^WORLD!$"
+
+
+The contents of `stderr`, and also arbitrary files may be checked the same way as `stdout`.
+
+And to make the assertions clearer, you can put the definition of the transformer to
+a different phase:
+
+
+    [act]
+
+    hello-world -o output.txt
+
+    [before-assert]
+
+    def lines-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
+
+    [assert]
+
+    contents output.txt
+             --transformed-by MY_TRANSFORMER
+             every line : matches regex "^WORLD!$"
 
     stderr empty
-    
-    exitcode == 0
+
+
+"act" is the default "phase", so it does not need to be declared
+if the action to check appears at the top of the test case file.
+
+Also, phases may appear in any order - the order they appear
+in the test case file does not determine the order in which they are executed.
+
+
+    hello-world -o output.txt
+
+    [assert]
+
+    contents output.txt
+             --transformed-by MY_TRANSFORMER
+             every line : matches regex "^WORLD!$"
+
+    stderr empty
+
+    [before-assert]
+
+    def lines-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
 
 
 ## Testing a source file
