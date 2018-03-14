@@ -110,7 +110,7 @@ transformed before you can apply your assertion:
 
 
 To be able to reuse a transformer, or just to make the test
-more readable, the transformer may define a "symbol":
+more readable, you may define a "symbol" for the transformer:
 
 
     [act]
