@@ -106,7 +106,7 @@ transformed before you can apply your assertion:
     [assert]
 
     stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-           every line : matches regex "^WORLD!$"
+           every line : matches regex ^WORLD!$
 
 
 A transformation is only applied for the purpose of the assertion,
@@ -121,7 +121,7 @@ So both of the following assertions on stdout will pass:
     [assert]
 
     stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-           every line : matches regex "^WORLD!$"
+           every line : matches regex ^WORLD!$
 
     stdout equals <<EOF
     Hello, World!
@@ -141,7 +141,7 @@ more readable, you may define a "symbol" for it:
     def lines-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
 
     stdout --transformed-by MY_TRANSFORMER
-           every line : matches regex "^WORLD!$"
+           every line : matches regex ^WORLD!$
 
 
 The same can be done with "line matchers":
