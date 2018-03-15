@@ -1,5 +1,5 @@
-* [Basics](examples/Example-Standard-Output-Exit-Code-And-Files.md)
-* [Test other things than executable files](examples/Example-Test-Other-Things-Than-Executable-Files.md)
+* [Basics](Example-Standard-Output-Exit-Code-And-Files)
+* [Test other things than executable files](Example-Test-Other-Things-Than-Executable-Files)
 * [Environment](#environment)
     * [Setting the contents of stdin](#setting-the-contents-of-stdin)
     * [Populating the CWD with files and directories](#populating-the-cwd-with-files-and-directories)
