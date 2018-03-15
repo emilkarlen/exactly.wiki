@@ -1,6 +1,5 @@
 * [Basics](Example-Standard-Output-Exit-Code-And-Files.md)
-    * [Testing a source file](#testing-a-source-file)
-    * [Testing a shell command](#testing-a-shell-command)
+* [Test other things than executable files](Example-Test-Other-Things-Than-Executable-Files.md)
     * [Checking absolute paths](#checking-absolute-paths)
 * [Environment](#environment)
     * [Setting the contents of stdin](#setting-the-contents-of-stdin)
@@ -18,37 +17,6 @@
 
 
 # Basics
-
-## Testing a source file
-
-
-    [conf]
-
-    actor = --file python
-
-    [act]
-
-    my-python-program.py 'an argument'
-
-    [assert]
-
-    stdout equals <<EOF
-    Arguments: an argument
-    EOF
-
-
-## Testing a shell command
-
-
-    [act]
-
-    $ echo 'Hello, World!'
-
-    [assert]
-
-    stdout equals <<EOF
-    Hello, World!
-    EOF
 
 
 ## Checking absolute paths
