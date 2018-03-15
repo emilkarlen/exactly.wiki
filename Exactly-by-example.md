@@ -21,7 +21,7 @@
 
 # Basics
 
-## Checking output and exitcode
+## Checking standard output, files and exitcode
 
 Assume you want to test your new `hello-world` program, which is an executable file.
 
@@ -100,6 +100,8 @@ The contents of `stderr`, and also arbitrary files may be checked the same way a
 This version of `hello-word` has an option for storing the output in a file:
 
 
+    [act]
+    
     hello-world -o output.txt
     
     [assert]
@@ -109,6 +111,21 @@ This version of `hello-word` has an option for storing the output in a file:
     
     stderr empty
 
+
+It might be a good idea to explicitly
+check that the expected file has been created:
+
+
+    [act]
+    
+    hello-world -o output.txt
+    
+    [assert]
+    
+    exists --file output.txt
+    
+    contents output.txt
+             every line : matches regex 'Hello'
 
 
 Sometimes the output from a program needs to be
@@ -179,7 +196,7 @@ relative the "result" directory.
 
 And since a test case is executed in a temporary sandbox directory,
 the temporary file `transformed-output.txt` will be automatically
-removed and will not pollute your folder.
+removed and will not pollute your source folder.
 
 
 
@@ -217,10 +234,10 @@ The same can be done with "line matchers":
 
 
 To make the assertions clearer, you can put the symbol definitions in
-a different phase, and the order of the phases may be rearranged.
-
-The order they appear
-in the test case file does not determine the order in which they are executed.
+a different phase.
+The order of the phases in the test case file is irrelevant,
+so `[assert]` may appear before `[before-assert]`, even though
+the execution order is the opposite.  
 
 
 Also the "act" phase is the default phase, so it does not need to 
