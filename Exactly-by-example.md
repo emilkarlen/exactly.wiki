@@ -70,7 +70,7 @@ then the test will pass:
     PASS
 
 
-Maybe you are only interested in that the output contains the word 'Hello'
+Maybe you are not interested in the whole output, but just that it contains the word 'Hello':
 
 
     [act]
@@ -82,7 +82,7 @@ Maybe you are only interested in that the output contains the word 'Hello'
     stdout any line : matches regex 'Hello'
 
 
-The output from `hello-world` should also satisfy the stronger assertion that _every_
+The output should also satisfy the stronger assertion that _every_
 line contains 'Hello':
 
 
@@ -93,6 +93,22 @@ line contains 'Hello':
     [assert]
 
     stdout every line : matches regex 'Hello'
+
+
+The contents of `stderr`, and also arbitrary files may be checked the same way as `stdout`.
+
+This version of `hello-word` has an option for storing the output in a file:
+
+
+    hello-world -o output.txt
+    
+    [assert]
+    
+    contents output.txt
+             every line : matches regex 'Hello'
+    
+    stderr empty
+
 
 
 Sometimes the output from a program needs to be
@@ -128,6 +144,45 @@ So both of the following assertions on stdout will pass:
     EOF
 
 
+If you need to do multiple assertions on some transformation of a file,
+it might be convenient to store the result of the transformation and
+then do the assertions on the stored result.
+
+Exactly does not has a concept of variables (unfortunately),
+so the transformation needs to be stored in a new file:
+
+
+    [act]
+    
+    hello-world
+    
+    [before-assert]
+    
+    file transformed-output.txt = --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+                                  --file
+                                  --rel-result stdout
+    
+    [assert]
+    
+    contents transformed-output.txt
+             every line : matches regex ^WORLD!$
+    
+    contents transformed-output.txt
+             num-lines == 1
+
+
+In the example above, the special file `stdout` is transformed.
+It is located in the special "result" directory, which is
+referenced using the option `--rel-result` - the path is
+relative the "result" directory.
+
+
+And since a test case is executed in a temporary sandbox directory,
+the temporary file `transformed-output.txt` will be automatically
+removed and will not pollute your folder.
+
+
+
 To be able to reuse a transformer, or just to make the test
 more readable, you may define a "symbol" for it:
 
@@ -161,36 +216,15 @@ The same can be done with "line matchers":
            every line : matches MY_LINE_MATCHER
 
 
-The contents of `stderr`, and also arbitrary files may be checked the same way as `stdout`.
+To make the assertions clearer, you can put the symbol definitions in
+a different phase, and the order of the phases may be rearranged.
 
-And to make the assertions clearer, you can put the symbol definitions in
-a different phase:
-
-
-    [act]
-
-    hello-world -o output.txt
-
-    [before-assert]
-
-    def lines-transformer MY_TRANSFORMER  = TO_UPPER_CASE | replace '^HELLO, ' ''
-
-    def line-matcher      MY_LINE_MATCHER = regex ^WORLD!$
-
-    [assert]
-
-    contents output.txt
-             --transformed-by MY_TRANSFORMER
-             every line : matches MY_LINE_MATCHER
-
-    stderr empty
-
-
-"act" is the default "phase", so it does not need to be declared
-if the action to check appears at the top of the test case file.
-
-Also, phases may appear in any order - the order they appear
+The order they appear
 in the test case file does not determine the order in which they are executed.
+
+
+Also the "act" phase is the default phase, so it does not need to 
+be declared if the action to check appears at the beginning of the file.
 
 
     hello-world -o output.txt
