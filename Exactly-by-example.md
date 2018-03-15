@@ -1,6 +1,5 @@
 * [Basics](Example-Standard-Output-Exit-Code-And-Files.md)
 * [Test other things than executable files](Example-Test-Other-Things-Than-Executable-Files.md)
-    * [Checking absolute paths](#checking-absolute-paths)
 * [Environment](#environment)
     * [Setting the contents of stdin](#setting-the-contents-of-stdin)
     * [Populating the CWD with files and directories](#populating-the-cwd-with-files-and-directories)
@@ -14,47 +13,8 @@
     * [Reference of files from within a test case](#reference-of-files-from-within-a-test-case)
     * [Test suites](#test-suites)
 * [Skipping test cases, and expecting failure](#skipping-test-cases-and-expecting-failure)
+* [Checking absolute paths](#checking-absolute-paths)
 
-
-# Basics
-
-
-## Checking absolute paths
-
-
-If the text you want to check contains absolute paths, for example the current directory, then there
-is no way to check for the expected value using a hard coded value.  The reason is that each test case
-uses its own temporary sandbox directory.
-
-Let's say you want to test your own pwd program:
-
-    [act]
-    
-    $ pwd
-
-
-If the program is correct, it will output something like
-
-
-    /tmp/exactly-3jeu5mks76sfvsow/act
-
-
-This happens to be the value of the environment variable `EXACTLY_ACT`.
-And the way to test this is to tell Exactly to replace occurrences of these values with the name of the variable:
-
-
-    [act]
-    
-    $ pwd
-
-    [assert]
-    
-    stdout --transformed-by REPLACE_TEST_CASE_DIRS equals <<EOF
-    EXACTLY_ACT
-    EOF
-
-
-The assertions `contents`, `stdout` and `stderr` all have this option.
 
 
 # Environment
@@ -446,3 +406,41 @@ If this is `failing-test.case`:
 
     $ exactly failing-test.case
     XFAIL
+
+
+# Checking absolute paths
+
+
+If the text you want to check contains absolute paths, for example the current directory, then there
+is no way to check for the expected value using a hard coded value.  The reason is that each test case
+uses its own temporary sandbox directory.
+
+Let's say you want to test your own pwd program:
+
+    [act]
+    
+    $ pwd
+
+
+If the program is correct, it will output something like
+
+
+    /tmp/exactly-3jeu5mks76sfvsow/act
+
+
+This happens to be the value of the environment variable and symbol `EXACTLY_ACT`.
+And the way to test this is to tell Exactly to replace occurrences of these values with the name of the variable:
+
+
+    [act]
+    
+    $ pwd
+
+    [assert]
+    
+    stdout --transformed-by REPLACE_TEST_CASE_DIRS equals <<EOF
+    EXACTLY_ACT
+    EOF
+
+
+The assertions `contents`, `stdout` and `stderr` all have this option.
