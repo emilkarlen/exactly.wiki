@@ -11,7 +11,7 @@ Here is a test case with a bash script:
 
     [conf]
     
-    actor = bash
+    actor = --source bash
 
     [act]
     
@@ -68,7 +68,7 @@ A test suite can specify which actor to use for every test case in it.
 
     [conf]
     
-    actor = bash
+    actor = --source bash
     
     [cases]
     
@@ -84,7 +84,7 @@ A test suite can specify which actor to use for every test case in it.
 
     [conf]
     
-    actor = runhaskell
+    actor = --source runhaskell
     
     [act]
     
