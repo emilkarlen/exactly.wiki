@@ -10,6 +10,5 @@ Comments are welcome!
 Some features that might be built:
 
 * logging and verbose output (for tracking execution of a test case)
-* file inclusion
 * macro definitions
 
