@@ -98,7 +98,9 @@ A lines-transformer transforms a sequence of new-line separated text lines, e.g.
 The file that the transformer is applied to is not modified.
 
 
-    contents actual-file.txt --transformed-by select ( regex ^OK$ || regex ^ERROR$ )  num-lines == 1
+    contents actual-file.txt
+             --transformed-by select ( regex ^OK$ || regex ^ERROR$ )
+             num-lines == 1
 
 
 A lines-transformer may be assigned to a symbol,
@@ -107,7 +109,9 @@ so that the code above becomes:
 
     def lines-transformer SELECT_RESULT_LINES = select regex ^OK$ || regex ^ERROR$
     
-    contents actual-file.txt --transformed-by SELECT_RESULT_LINES  num-lines == 1
+    contents actual-file.txt
+             --transformed-by SELECT_RESULT_LINES
+             num-lines == 1
 
 
 The "select" transformer uses line-matchers to select lines.
@@ -120,15 +124,21 @@ So symbols may again be used to improve readability:
 
     def lines-transformer SELECT_RESULT_LINES = select IS_RESULT_LINE
     
-    contents actual-file.txt --transformed-by SELECT_RESULT_LINES  num-lines == 1
+    contents actual-file.txt
+             --transformed-by SELECT_RESULT_LINES
+             num-lines == 1
 
 
 With the definitions above, we can add an assertion on the lines
 that are not result lines:
 
-    contents actual-file.txt --transformed-by select IS_RESULT_LINE    num-lines == 1
+    contents actual-file.txt
+             --transformed-by select IS_RESULT_LINE
+             num-lines == 1
 
-    contents actual-file.txt --transformed-by select ! IS_RESULT_LINE  num-lines > 0
+    contents actual-file.txt
+             --transformed-by select ! IS_RESULT_LINE
+             num-lines > 0
 
 
 lines-transformers may be combined using sequencing/composition
@@ -137,7 +147,9 @@ in the same way as shell pipes:
 
     def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
-    contents actual-file.txt --transformed-by TIMESTAMP_LINES equals <<EOF
+    contents actual-file.txt
+             --transformed-by TIMESTAMP_LINES
+             equals <<EOF
     start TIMESTAMP
     stop  TIMESTAMP
     EOF
@@ -151,8 +163,8 @@ of an existing file:
 
     def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
-    file expected-timestamps-in-stdout.txt = --transformed-by TIMESTAMP_LINES
-                                             --file --rel-result stdout
+    file expected-timestamps-in-stdout.txt = --file --rel-result stdout
+                                             --transformed-by TIMESTAMP_LINES
     
     contents expected-timestamps-in-stdout.txt equals <<EOF
     start TIMESTAMP

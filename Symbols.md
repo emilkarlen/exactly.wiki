@@ -182,11 +182,16 @@ since all context where such values are used are unambiguous:
 
     ...
     
-    contents     my-output-file.txt  any line : matches MY_LINE_MATCHER
+    contents     my-output-file.txt
+                 any line : matches MY_LINE_MATCHER
     
-    dir-contents my-output-dir       --selection MY_FILE_MATCHER  num-files == 1
+    dir-contents my-output-dir
+                 --selection MY_FILE_MATCHER
+                 num-files == 1
     
-    contents     my-output-file.txt  --transformed-by MY_LINES_TRANSFORMER  num-lines == 2
+    contents     my-output-file.txt
+                 --transformed-by MY_LINES_TRANSFORMER
+                 num-lines == 2
     
 
 ## References in files
