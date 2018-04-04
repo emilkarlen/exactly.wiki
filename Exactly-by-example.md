@@ -29,7 +29,7 @@ You want to test a program, `addressbook`, that is expected to read from stdin:
 
     [setup]
 
-    stdin my-test-address-book.txt
+    stdin = --file my-test-address-book.txt
 
     [act]
 
@@ -47,7 +47,7 @@ The contents of stdin can be specified directly in the test case file, using she
 
     [setup]
 
-    stdin <<EOF
+    stdin = <<EOF
     Test Testingson expected@email.org
     EOF
 

@@ -18,7 +18,7 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
 
     [setup]
 
-    stdin an-address-book.txt
+    stdin = --file an-address-book.txt
 
     [act]
 
@@ -207,7 +207,7 @@ it just displays some of Exactly's functionality.)
     
     def string THIS_MUST_BE_PART_OF_STDIN = 'some important data'
     
-    stdin <<EOF
+    stdin = <<EOF
     this will be stdin for the program in the "act" phase
     @[THIS_MUST_BE_PART_OF_STDIN]@
     EOF
