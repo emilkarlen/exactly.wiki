@@ -150,9 +150,9 @@ so the transformation needs to be stored in a new file:
     
     [before-assert]
     
-    file transformed-output.txt = --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-                                  --file
+    file transformed-output.txt = --file
                                   --rel-result stdout
+                                  --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
     
     [assert]
     
