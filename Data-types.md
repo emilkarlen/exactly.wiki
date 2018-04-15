@@ -87,7 +87,7 @@ or with an explicit relativity
 
     stdout equals @[MY_FILE]@
     
-    exists --rel-act @[MY_FILE_IN_MY_DIR]@
+    exists -rel-act @[MY_FILE_IN_MY_DIR]@
 
 
 ## Strings as integers
@@ -155,13 +155,13 @@ Symbol references to path values are automatically casted to string values.
 A _path_ value is an absolute path of a file.
 
 > There is one exception to this - if the
-path is defined to be relative the current directory ("--rel-cd").
+path is defined to be relative the current directory ("-rel-cd").
 The option to do this may be removed in the future.
 Relative paths are best represented by string values.
 
 Path symbols may be used anywhere a path is expected:
 
-    def path MY_EXPECTED_FILE = --rel-home expected.txt
+    def path MY_EXPECTED_FILE = -rel-home expected.txt
     
     [assert]
     
@@ -175,13 +175,13 @@ a relative path:
 
     def string MY_FILE           = my-dir/my-file.txt
     
-    def path   MY_FILE_UNDER_ACT = --rel-act @[MY_FILE]@
+    def path   MY_FILE_UNDER_ACT = -rel-act @[MY_FILE]@
     
-    def path   MY_FILE_UNDER_TMP = --rel-tmp @[MY_FILE]@
+    def path   MY_FILE_UNDER_TMP = -rel-tmp @[MY_FILE]@
 
 A path value may also, of course, be defined in terms of other path values:
 
-    def path   MY_DIR           = --rel-act my-dir
+    def path   MY_DIR           = -rel-act my-dir
     
     def path   MY_FILE_1_IN_DIR = @[MY_DIR]@/my-file-1.txt
     
@@ -192,22 +192,22 @@ A path value may also, of course, be defined in terms of other path values:
 The path values above does not need to be be defined using `def`
 to be used. They may appear anywhere a path value is expected:
 
-    exists --file @[MY_DIR]@/@[MY_FILE_2]@
+    exists -file @[MY_DIR]@/@[MY_FILE_2]@
 
 
 ## Special syntax for references to path symbols
 
 
-There is a special relativity option for symbols: --rel _SYMBOL_
+There is a special relativity option for symbols: -rel _SYMBOL_
 
 This is an equivalent way to write the example with `exists` above:
 
-    exists --file --rel MY_DIR @[MY_FILE_2]@
+    exists -file -rel MY_DIR @[MY_FILE_2]@
 
 It can also be used by `def`:
 
-    def path   MY_DIR         = --rel-act my-dir
+    def path   MY_DIR         = -rel-act my-dir
     
-    def path   MY_FILE_IN_DIR = --rel MY_DIR my-file.txt
+    def path   MY_FILE_IN_DIR = -rel MY_DIR my-file.txt
 
 Which syntax to use is a matter of taste.

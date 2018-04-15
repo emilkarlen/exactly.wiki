@@ -155,13 +155,13 @@ where the name is unambiguous:
 ### `path` values
 
 
-The "relativity" option `--rel` takes a plain symbol name as argument:
+The "relativity" option `-rel` takes a plain symbol name as argument:
 
     def path DIR_WITH_FILES_FOR_EXPECTED_CONTENTS = ...
     
     ...
     
-    stdout equals --file --rel DIR_WITH_FILES_FOR_EXPECTED_CONTENTS stdout.txt
+    stdout equals -file -rel DIR_WITH_FILES_FOR_EXPECTED_CONTENTS stdout.txt
 
 
 ### Values of logic types
@@ -186,11 +186,11 @@ since all context where such values are used are unambiguous:
                  any line : matches MY_LINE_MATCHER
     
     dir-contents my-output-dir
-                 --selection MY_FILE_MATCHER
+                 -selection MY_FILE_MATCHER
                  num-files == 1
     
     contents     my-output-file.txt
-                 --transformed-by MY_LINES_TRANSFORMER
+                 -transformed-by MY_LINES_TRANSFORMER
                  num-lines == 2
     
 

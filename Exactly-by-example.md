@@ -29,7 +29,7 @@ You want to test a program, `addressbook`, that is expected to read from stdin:
 
     [setup]
 
-    stdin = --file my-test-address-book.txt
+    stdin = -file my-test-address-book.txt
 
     [act]
 
@@ -127,9 +127,9 @@ The following case gives some clues:
     Some contents.
     EOF
 
-    exists --file empty-file.txt
+    exists -file empty-file.txt
 
-    exists --dir new-directory
+    exists -dir new-directory
 
 
 Existing files can be installed into the temporary sandbox directory:
@@ -219,13 +219,13 @@ The current directory can be changed using the `cd` instruction:
     in-execution-dir.txt
     EOF
     
-    exists --file in-execution-dir.txt
+    exists -file in-execution-dir.txt
     
     cd ..
     
-    exists --file in-root-dir.txt
+    exists -file in-root-dir.txt
     
-    exists --file execution-dir/in-execution-dir.txt
+    exists -file execution-dir/in-execution-dir.txt
 
 
 # Custom behaviour
@@ -263,10 +263,14 @@ with a zero exit status meaning that the assertion passed.
     [setup]
     
     
-    run /usr/bin/python --interpret my-py-setup-helper.py 'with argument'
+    run /usr/bin/python -existing-file my-py-setup-helper.py 'with argument'
     
-    run ( /usr/bin/python -c ) --source print('This does some setup!')
+    run /usr/bin/python -c :> print('This does some setup!')
     
+    run -python -c :> print('This does some setup!')
+
+    run % python -c :> print('This does some setup!')
+
     ...
 
 # Additional phases
@@ -438,7 +442,7 @@ And the way to test this is to tell Exactly to replace occurrences of these valu
 
     [assert]
     
-    stdout --transformed-by REPLACE_TEST_CASE_DIRS equals <<EOF
+    stdout -transformed-by REPLACE_TEST_CASE_DIRS equals <<EOF
     EXACTLY_ACT
     EOF
 

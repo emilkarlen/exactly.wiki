@@ -55,7 +55,7 @@ Using symbols may improve readability:
 A file-matcher matches a file:
 
 
-    dir-contents actual-dir  --selection name '*.out'  num-files == 1
+    dir-contents actual-dir  -selection name '*.out'  num-files == 1
 
     
 `name '*.out'` is a file-matcher used by this variant of the "dir-contents" instruction.
@@ -65,7 +65,7 @@ so that the code above becomes:
 
     def file-matcher IS_OUT_FILE = name '*.out'
     
-    dir-contents actual-dir  --selection IS_OUT_FILE  num-files == 1
+    dir-contents actual-dir  -selection IS_OUT_FILE  num-files == 1
 
 
 file-matchers may be combined and negated using logic operators
@@ -77,7 +77,7 @@ file-matchers may be combined and negated using logic operators
 This, together with the `type` matcher may improve the assertion:
 
 
-    dir-contents actual-dir  --selection type file && name '*.out'  num-files == 1
+    dir-contents actual-dir  -selection type file && name '*.out'  num-files == 1
 
 
 Using symbols may improve readability:
@@ -87,7 +87,7 @@ Using symbols may improve readability:
     def file-matcher IS_OUT_FILE_NAME = name '*.out'
     def file-matcher IS_OUT_FILE      = IS_REGULAR_FILE && IS_OUT_FILE_NAME
     
-    dir-contents actual-dir  --selection IS_OUT_FILE  num-files == 1
+    dir-contents actual-dir  -selection IS_OUT_FILE  num-files == 1
 
 
 # lines-transformer
@@ -99,7 +99,7 @@ The file that the transformer is applied to is not modified.
 
 
     contents actual-file.txt
-             --transformed-by select ( regex ^OK$ || regex ^ERROR$ )
+             -transformed-by select ( regex ^OK$ || regex ^ERROR$ )
              num-lines == 1
 
 
@@ -110,7 +110,7 @@ so that the code above becomes:
     def lines-transformer SELECT_RESULT_LINES = select regex ^OK$ || regex ^ERROR$
     
     contents actual-file.txt
-             --transformed-by SELECT_RESULT_LINES
+             -transformed-by SELECT_RESULT_LINES
              num-lines == 1
 
 
@@ -125,7 +125,7 @@ So symbols may again be used to improve readability:
     def lines-transformer SELECT_RESULT_LINES = select IS_RESULT_LINE
     
     contents actual-file.txt
-             --transformed-by SELECT_RESULT_LINES
+             -transformed-by SELECT_RESULT_LINES
              num-lines == 1
 
 
@@ -133,11 +133,11 @@ With the definitions above, we can add an assertion on the lines
 that are not result lines:
 
     contents actual-file.txt
-             --transformed-by select IS_RESULT_LINE
+             -transformed-by select IS_RESULT_LINE
              num-lines == 1
 
     contents actual-file.txt
-             --transformed-by select ! IS_RESULT_LINE
+             -transformed-by select ! IS_RESULT_LINE
              num-lines > 0
 
 
@@ -148,7 +148,7 @@ in the same way as shell pipes:
     def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
     contents actual-file.txt
-             --transformed-by TIMESTAMP_LINES
+             -transformed-by TIMESTAMP_LINES
              equals <<EOF
     start TIMESTAMP
     stop  TIMESTAMP
@@ -163,8 +163,8 @@ of an existing file:
 
     def lines-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
 
-    file expected-timestamps-in-stdout.txt = --file --rel-result stdout
-                                             --transformed-by TIMESTAMP_LINES
+    file expected-timestamps-in-stdout.txt = -file -rel-result stdout
+                                             -transformed-by TIMESTAMP_LINES
     
     contents expected-timestamps-in-stdout.txt equals <<EOF
     start TIMESTAMP
@@ -187,6 +187,8 @@ with corresponding string constants.
 
     [assert]
             
-    stdout --transformed-by REPLACE_TEST_CASE_DIRS equals <<EOF
+    stdout -transformed-by REPLACE_TEST_CASE_DIRS
+           equals
+    <<EOF
     EXACTLY_ACT
     EOF

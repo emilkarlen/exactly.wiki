@@ -18,7 +18,7 @@ Exactly tests a command line program by executing it in a temporary sandbox dire
 
     [setup]
 
-    stdin = --file an-address-book.txt
+    stdin = -file an-address-book.txt
 
     [act]
 
@@ -258,13 +258,13 @@ it just displays some of Exactly's functionality.)
     contents a-second-file.txt ! empty
     
     contents another-file.txt
-             --transformed-by REPLACE_TEST_CASE_DIRS
+             -transformed-by REPLACE_TEST_CASE_DIRS
              equals
-             --file expected-content.txt
+             -file expected-content.txt
     
-    exists --dir actual-file
+    exists -dir actual-file
     
-    dir-contents sql-dir --selection ( ! name *.sql ) empty 
+    dir-contents sql-dir -selection ( ! name *.sql ) empty
     
     cd this-dir-is-where-we-should-be-for-the-following-assertions
     

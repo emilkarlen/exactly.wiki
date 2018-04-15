@@ -88,11 +88,11 @@ that is a path.
 
 The following ways to supple the _act_ relativity root for a file `my-file`
 are equivalent
-(the _act_ root has, option "--rel-act" and identifier "EXACTLY_ACT"):
+(the _act_ root has, option "-rel-act" and identifier "EXACTLY_ACT"):
 
-`--rel-act my-file`
+`-rel-act my-file`
 
-`--rel EXACTLY_ACT my-file`
+`-rel EXACTLY_ACT my-file`
 
 `@[EXACTLY_ACT]@/my-file`
 
@@ -130,7 +130,7 @@ A symbol defined as a "path" constitutes a kind of custom relativity root.
 If the symbol MY_ROOT is defined as a path symbol, it may be used in the same way
 as the predefined path symbols:
 
-`--rel MY_ROOT file-in-my-root`
+`-rel MY_ROOT file-in-my-root`
 
 `@[MY_ROOT]@/file-in-my-root`
 
@@ -138,9 +138,9 @@ as the predefined path symbols:
 
 The custom root may build on an existing relativity root
 
-`def path MY_ROOT = --rel-act my-sub-dir-of-act/my-other-sub-dir`
+`def path MY_ROOT = -rel-act my-sub-dir-of-act/my-other-sub-dir`
 
-`def path MY_ROOT = --rel MY_OTHER_ROOT my-sub-dir`
+`def path MY_ROOT = -rel MY_OTHER_ROOT my-sub-dir`
 
 `def path MY_ROOT = @[MY_OTHER_ROOT]@/my-sub-dir`
 

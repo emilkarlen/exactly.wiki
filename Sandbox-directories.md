@@ -107,7 +107,7 @@ the `cd` instruction.
 
 _act_ is a _relativity root_ with the following properties:
 
-* Option: `--rel-act`
+* Option: `-rel-act`
     
 * Name of symbol and env var: `EXACTLY_ACT`
 
@@ -158,7 +158,7 @@ Doing so might cause Exactly to misbehave.
 
 _result_ is a _relativity root_ with the following properties:
 
-* Option: `--rel-result`
+* Option: `-rel-result`
     
 * Name of symbol and env var: `EXACTLY_RESULT`
 
@@ -194,7 +194,7 @@ Exactly creates it, but after that does not touch it.
 
 _tmp_ is a _relativity root_ with the following properties:
 
-* Option: `--rel-tmp`
+* Option: `-rel-tmp`
     
 * Name of symbol and env var: `EXACTLY_TMP`
 
@@ -214,7 +214,7 @@ Here, a custom tool is used to generate the expected output:
     
     [assert]
     
-    stdout equals --rel-tmp expected.txt
+    stdout equals -rel-tmp expected.txt
 
 
 [Using _relativity roots_](Paths.md#using-relativity-roots)
@@ -259,7 +259,7 @@ This is how it might look when running the test case above:
 
 * _act_
 
-  * Option: `--rel-act`
+  * Option: `-rel-act`
       
   * Name of symbol and env var: `EXACTLY_ACT`
       
@@ -269,7 +269,7 @@ This is how it might look when running the test case above:
 
 * _result_
 
-  * Option: `--rel-result`
+  * Option: `-rel-result`
       
   * Name of symbol and env var: `EXACTLY_RESULT`
       
@@ -283,7 +283,7 @@ This is how it might look when running the test case above:
 
 * _tmp_
 
-  * Option: `--rel-tmp`
+  * Option: `-rel-tmp`
       
   * Name of symbol and env var: `EXACTLY_TMP`
       

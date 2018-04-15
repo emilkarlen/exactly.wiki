@@ -60,7 +60,7 @@ tested program, an executable program, or a source file, for example.
 
 _act home_ is a _relativity root_ with the following properties:
 
-* Option: `--rel-act-home`
+* Option: `-rel-act-home`
     
 * Name of symbol and env var: `EXACTLY_ACT_HOME`
     
@@ -139,7 +139,7 @@ if the referenced file is likely to serve any of the above purposes.
 
 _case home_ is a _relativity root_ with the following properties:
 
-* Option: `--rel-home`
+* Option: `-rel-home`
     
 * Name of symbol and env var: `EXACTLY_HOME`
     
@@ -183,7 +183,7 @@ If the file is not located under _case home_, you can give an
 absolute path, or an explicit relativity root:
 
 
-    install --rel-act-home my-original-version-of-file-that-sut-should-modify.txt
+    install -rel-act-home my-original-version-of-file-that-sut-should-modify.txt
 
 
 The `stdout` instruction in [assert] also assumes that the path argument is
@@ -233,7 +233,7 @@ The path argument is relative the current _case home_:
 
 * _act home_
 
-  * Option: `--rel-act-home`
+  * Option: `-rel-act-home`
       
   * Name of symbol and env var: `EXACTLY_ACT_HOME`
       
@@ -243,7 +243,7 @@ The path argument is relative the current _case home_:
 
 * _case home_
 
-  * Option: `--rel-home`
+  * Option: `-rel-home`
       
   * Name of symbol and env var: `EXACTLY_HOME`
       
