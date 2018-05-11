@@ -102,7 +102,7 @@ For example, as integers:
     
     [assert]
     
-    exitcode == @[EXIT_ERROR]@
+    exit-code == @[EXIT_ERROR]@
 
  
 # list
