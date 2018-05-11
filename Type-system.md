@@ -21,7 +21,7 @@ and Logic types
 
   - `line-matcher`
   - `file-matcher`
-  - `lines-transformer`
+  - `string-transformer`
 
 
 Data type values are simple dumb constants,
@@ -45,7 +45,7 @@ as found in most programming languages.
  <dt>file-matcher</dt>
  <dd>Selection of files in a directory.</dd>
  
- <dt>lines-transformer</dt>
+ <dt>string-transformer</dt>
  <dd>Helps to write assertions on transformed versions of files.</dd>
 </dl>
 
