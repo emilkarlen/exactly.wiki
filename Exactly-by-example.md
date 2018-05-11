@@ -132,15 +132,15 @@ The following case gives some clues:
     exists -dir new-directory
 
 
-Existing files can be installed into the temporary sandbox directory:
+Existing files can be copied into the temporary sandbox directory:
 
 
     [setup]
     
 
-    install my-dir
+    copy my-dir
 
-    install my-file.txt
+    copy my-file.txt
     
     
     [act]

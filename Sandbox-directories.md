@@ -69,10 +69,10 @@ The `cd` instruction sets the current directory,
 and a couple of other instructions are designed to populate
 the sandbox with files and directories:
 
-* `install`
-  Installs copies of existing files
-  The default is to install files from the _case home_ directory,
-  and to install them into the current directory.
+* `copy`
+  Copies existing files into the sandbox
+  The default is to copy files from the _case home_ directory,
+  and to copy them into the current directory.
 * `file`
   Creates a file
 * `dir`

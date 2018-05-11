@@ -155,13 +155,13 @@ tells how to use these properties.
 ## Examples of using _case home_
 
 
-`install` in the [setup] phase assumes that the SOURCE argument is
+`copy` in the [setup] phase assumes that the SOURCE argument is
 a name of a file that is relative _act home_:
 
 
     [setup]
     
-    install my-original-version-of-file-that-sut-should-modify.txt
+    copy my-original-version-of-file-that-sut-should-modify.txt
     
     ...
 
@@ -172,7 +172,7 @@ and the test case will not be executed:
     VALIDATE
     In [setup]
     
-    Line 3: `install my-original-version-of-file-that-sut-should-modify.txt'
+    Line 3: `copy my-original-version-of-file-that-sut-should-modify.txt'
     
     File does not exist:
     
@@ -183,7 +183,7 @@ If the file is not located under _case home_, you can give an
 absolute path, or an explicit relativity root:
 
 
-    install -rel-act-home my-original-version-of-file-that-sut-should-modify.txt
+    copy -rel-act-home my-original-version-of-file-that-sut-should-modify.txt
 
 
 The `stdout` instruction in [assert] also assumes that the path argument is
@@ -222,7 +222,7 @@ The path argument is relative the current _case home_:
     
     [setup]
         
-    install my-original-version-of-file-that-sut-should-modify.txt
+    copy my-original-version-of-file-that-sut-should-modify.txt
 
     [assert]
     

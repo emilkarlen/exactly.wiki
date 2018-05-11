@@ -192,7 +192,7 @@ it just displays some of Exactly's functionality.)
     [setup]
     
     
-    install this-is-an-existing-file-in-same-dir-as-test-case.txt
+    copy this-is-an-existing-file-in-same-dir-as-test-case.txt
     
     dir first/second/third
     
