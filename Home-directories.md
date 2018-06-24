@@ -101,7 +101,8 @@ and the test case will not be executed:
 
 
 The `act-home` instruction in [conf] changes _act home_.
-The path argument is relative the current _act home_:
+The path argument is relative to the location of the
+source file contains the instruction that sets _act home_:
 
 
     [conf]
@@ -187,7 +188,7 @@ absolute path, or an explicit relativity root:
 
 
 The `stdout` instruction in [assert] also assumes that the path argument is
-a name of a file that is relative _act home_:
+a name of a file that is relative _case home_:
 
 
     [assert]
@@ -213,7 +214,8 @@ and the test case will not be executed:
 
 
 The `home` instruction in [conf] changes _case home_.
-The path argument is relative the current _case home_:
+The path argument is relative to the location of the
+source file contains the instruction that sets _case home_:
 
 
     [conf]
