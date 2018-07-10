@@ -35,7 +35,8 @@ Just like ordinary variables and constants in a programming language.
     
     [assert]
     
-    contents @[MY_FILE]@ equals <<EOF
+    contents @[MY_FILE]@ equals
+    <<EOF
     a @[GOOD]@ 1st line
     EOF
 
@@ -162,7 +163,8 @@ The "relativity" option `-rel` takes a plain symbol name as argument:
     
     ...
     
-    stdout equals -file -rel DIR_WITH_FILES_FOR_EXPECTED_CONTENTS stdout.txt
+    stdout equals -file
+           -rel DIR_WITH_FILES_FOR_EXPECTED_CONTENTS stdout.txt
 
 
 ### Values of logic types

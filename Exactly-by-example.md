@@ -337,7 +337,7 @@ If it's relative, as in:
     home = ..
     
 
-then the path is relative the current home directory.
+then the path is relative the source file that contains the `home` instruction.
 
 Or it is absolute:
 
