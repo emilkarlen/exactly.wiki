@@ -442,7 +442,9 @@ And the way to test this is to tell Exactly to replace occurrences of these valu
 
     [assert]
     
-    stdout -transformed-by REPLACE_TEST_CASE_DIRS equals <<EOF
+    stdout -transformed-by REPLACE_TEST_CASE_DIRS
+           equals
+    <<EOF
     EXACTLY_ACT
     EOF
 
