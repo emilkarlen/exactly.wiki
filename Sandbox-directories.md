@@ -123,7 +123,8 @@ Here, the [setup] phase creates a file with contents that should be modified by 
 
     [setup]
     
-    file file-to-modify.txt <<EOF
+    file file-to-modify.txt =
+    <<EOF
     a b
     EOF
     
@@ -133,7 +134,9 @@ Here, the [setup] phase creates a file with contents that should be modified by 
     
     [assert]
     
-    contents file-to-modify.txt equals <<EOF
+    contents file-to-modify.txt
+             equals
+    <<EOF
     A B
     EOF
 

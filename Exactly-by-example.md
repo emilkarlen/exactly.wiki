@@ -99,7 +99,7 @@ The following case gives some clues:
     file new-directory/empty-file.txt
     file new-directory/empty-file2.txt
 
-    file non-empty-file.txt <<EOF
+    file non-empty-file.txt = <<EOF
     Some contents.
     EOF
 

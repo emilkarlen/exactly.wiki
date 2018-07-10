@@ -23,7 +23,8 @@ Just like ordinary variables and constants in a programming language.
     
     def string MY_FILE = my-file.txt
     
-    file @[MY_FILE]@ <<EOF
+    file @[MY_FILE]@ =
+    <<EOF
     a @[GOOD]@ 1st line
     a bad 2nd line
     EOF
@@ -205,7 +206,8 @@ In the first line of 'my-file.txt',
 
     def string GOOD = 'very good'
     
-    file my-file.txt <<EOF
+    file my-file.txt =
+    <<EOF
     a @[GOOD]@ 1st line
     a bad 2nd line
     EOF
