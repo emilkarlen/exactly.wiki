@@ -163,7 +163,7 @@ Existing files can be copied into the temporary sandbox directory:
 This assumes that `my-dir` and `my-file.txt` exists
 and are located in the same directory as the test case file.
 
-The directory from where to install files can be set by the `home` instruction.
+The directory from where to copy files can be set by the `home` instruction.
 
 
 ## Environment variables
