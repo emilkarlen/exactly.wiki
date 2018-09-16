@@ -237,24 +237,49 @@ The `--keep` option makes Exactly keep the sandbox.
 Instead of printing the result of the test, it prints
 the root of the sandbox directory structure.
 
-This is how it might look when running the test case above:
+The following test case populates the sandbox directory structure:
 
-    > exactly --keep hello-world-with-output-to-file.case
-    /tmp/exactly-1strbro1
+
+    [setup]
     
-    > find /tmp/exactly-1strbro1
-    /tmp/exactly-1strbro1
-    /tmp/exactly-1strbro1/tmp
-    /tmp/exactly-1strbro1/tmp/user
-    /tmp/exactly-1strbro1/tmp/internal
-    /tmp/exactly-1strbro1/testcase
-    /tmp/exactly-1strbro1/act
-    /tmp/exactly-1strbro1/act/output.txt
-    /tmp/exactly-1strbro1/result
-    /tmp/exactly-1strbro1/result/exitcode
-    /tmp/exactly-1strbro1/result/stderr
-    /tmp/exactly-1strbro1/result/stdout
-    /tmp/exactly-1strbro1/log
+    file my-file.txt
+    
+    file -rel-tmp my-tmp-file.txt
+    
+    dir my-dir
+    
+    cd  my-dir
+    
+    [act]
+    
+    hello-world -o output-from-action-to-check.txt
+    
+    [assert]
+    
+    exit-code == 0
+
+Run it and take a look at the sandbox:
+
+    > exactly --keep my-test.case
+    /tmp/exactly-68jn8c08
+    PASS
+
+    > find /tmp/exactly-68jn8c08
+    /tmp/exactly-68jn8c08/
+    /tmp/exactly-68jn8c08/act/
+    /tmp/exactly-68jn8c08/act/my-file.txt
+    /tmp/exactly-68jn8c08/act/my-dir/
+    /tmp/exactly-68jn8c08/act/my-dir/output-from-action-to-check.txt
+    /tmp/exactly-68jn8c08/tmp/
+    /tmp/exactly-68jn8c08/tmp/my-tmp-file.txt
+    /tmp/exactly-68jn8c08/result/
+    /tmp/exactly-68jn8c08/result/stdout
+    /tmp/exactly-68jn8c08/result/stderr
+    /tmp/exactly-68jn8c08/result/exitcode
+    /tmp/exactly-68jn8c08/internal/
+    /tmp/exactly-68jn8c08/internal/tmp/
+    /tmp/exactly-68jn8c08/internal/testcase/
+    /tmp/exactly-68jn8c08/internal/log/
 
 
 # Summary of directories
