@@ -186,7 +186,7 @@ since all context where such values are used are unambiguous:
     ...
     
     contents     my-output-file.txt
-                 any line : matches MY_LINE_MATCHER
+                 any line : MY_LINE_MATCHER
     
     dir-contents my-output-dir
                  -selection MY_FILE_MATCHER

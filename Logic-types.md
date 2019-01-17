@@ -16,7 +16,7 @@ A line-matcher matches a sequence of text characters with no new line character
 except for the last character, that may be a new line:
 
 
-    contents actual-file.txt any line : matches regex ^OK$
+    contents actual-file.txt any line : regex ^OK$
 
     
 `regex ^OK$` is a line-matcher used by this variant of the "contents" instruction.
@@ -26,7 +26,7 @@ so that the code above becomes:
 
     def line-matcher IS_OK_LINE = regex ^OK$
     
-    contents actual-file.txt any line : matches IS_OK_LINE
+    contents actual-file.txt any line : IS_OK_LINE
 
 
 Line-matchers may be combined and negated using logic operators
@@ -36,7 +36,7 @@ Line-matchers may be combined and negated using logic operators
   - `!` (not)
 
 
-    contents actual-file.txt any line : matches regex ^OK$ || regex ^ERROR$
+    contents actual-file.txt any line : regex ^OK$ || regex ^ERROR$
 
 
 Using symbols may improve readability:
@@ -46,7 +46,7 @@ Using symbols may improve readability:
     def line-matcher IS_ERROR_LINE  = regex ^ERROR$
     def line-matcher IS_RESULT_LINE = IS_OK_LINE || IS_ERROR_LINE
     
-    contents actual-file.txt any line : matches IS_RESULT_LINE
+    contents actual-file.txt any line : IS_RESULT_LINE
 
 
 # file-matcher

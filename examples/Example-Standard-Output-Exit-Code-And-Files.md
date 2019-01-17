@@ -54,7 +54,7 @@ Maybe you are not interested in the whole output, but just that it contains the 
 
     [assert]
 
-    stdout any line : matches regex 'Hello'
+    stdout any line : regex 'Hello'
 
 
 The output should also satisfy the stronger assertion that _every_
@@ -67,7 +67,7 @@ line contains 'Hello':
 
     [assert]
 
-    stdout every line : matches regex 'Hello'
+    stdout every line : regex 'Hello'
 
 
 The contents of `stderr`, and also arbitrary files may be checked the same way as `stdout`.
@@ -82,7 +82,7 @@ This version of `hello-word` has an option for storing the output in a file:
     [assert]
     
     contents output.txt
-             every line : matches regex 'Hello'
+             every line : regex 'Hello'
     
     stderr empty
 
@@ -100,7 +100,7 @@ check that the expected file has been created:
     exists --file output.txt
     
     contents output.txt
-             every line : matches regex 'Hello'
+             every line : regex 'Hello'
 
 
 Sometimes the output from a program needs to be
@@ -114,7 +114,7 @@ transformed before you can apply your assertion:
     [assert]
 
     stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-           every line : matches regex ^WORLD!$
+           every line : regex ^WORLD!$
 
 
 A transformation is only applied for the purpose of the assertion,
@@ -129,7 +129,7 @@ So both of the following assertions on stdout will pass:
     [assert]
 
     stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-           every line : matches regex ^WORLD!$
+           every line : regex ^WORLD!$
 
     stdout equals <<EOF
     Hello, World!
@@ -157,7 +157,7 @@ so the transformation needs to be stored in a new file:
     [assert]
     
     contents transformed-output.txt
-             every line : matches regex ^WORLD!$
+             every line : regex ^WORLD!$
     
     contents transformed-output.txt
              num-lines == 1
@@ -188,7 +188,7 @@ more readable, you may define a "symbol" for it:
     def string-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
 
     stdout --transformed-by MY_TRANSFORMER
-           every line : matches regex ^WORLD!$
+           every line : regex ^WORLD!$
 
 
 The same can be done with "line matchers":
@@ -205,7 +205,7 @@ The same can be done with "line matchers":
     def line-matcher       MY_LINE_MATCHER = regex ^WORLD!$
 
     stdout --transformed-by MY_TRANSFORMER
-           every line : matches MY_LINE_MATCHER
+           every line : MY_LINE_MATCHER
 
 
 To make the assertions clearer, you can put the symbol definitions in
@@ -225,7 +225,7 @@ be declared if the action to check appears at the beginning of the file.
 
     contents output.txt
              --transformed-by MY_TRANSFORMER
-             every line : matches MY_LINE_MATCHER
+             every line : MY_LINE_MATCHER
 
     stderr empty
 
