@@ -32,7 +32,7 @@ Maybe you prefer to have the expected output in a separate file:
 
     [assert]
 
-    stdout equals --file hello-world-output.txt
+    stdout equals -file hello-world-output.txt
 
     exit-code == 0
 
@@ -67,7 +67,7 @@ line contains 'Hello':
 
     [assert]
 
-    stdout every line : regex 'Hello'
+    stdout every line : matches 'Hello'
 
 
 The contents of `stderr`, and also arbitrary files may be checked the same way as `stdout`.
@@ -82,7 +82,7 @@ This version of `hello-word` has an option for storing the output in a file:
     [assert]
     
     contents output.txt
-             every line : regex 'Hello'
+             every line : matches 'Hello'
     
     stderr empty
 
@@ -97,10 +97,10 @@ check that the expected file has been created:
     
     [assert]
     
-    exists --file output.txt
+    exists -file output.txt
     
     contents output.txt
-             every line : regex 'Hello'
+             every line : matches 'Hello'
 
 
 Sometimes the output from a program needs to be
@@ -113,8 +113,8 @@ transformed before you can apply your assertion:
 
     [assert]
 
-    stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-           every line : regex ^WORLD!$
+    stdout -transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+           every line : matches ^WORLD!$
 
 
 A transformation is only applied for the purpose of the assertion,
@@ -128,8 +128,8 @@ So both of the following assertions on stdout will pass:
 
     [assert]
 
-    stdout --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
-           every line : regex ^WORLD!$
+    stdout -transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+           every line : matches ^WORLD!$
 
     stdout equals <<EOF
     Hello, World!
@@ -150,14 +150,14 @@ so the transformation needs to be stored in a new file:
     
     [before-assert]
     
-    file transformed-output.txt = --file
-                                  --rel-result stdout
-                                  --transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+    file transformed-output.txt = -file
+                                  -rel-result stdout
+                                  -transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
     
     [assert]
     
     contents transformed-output.txt
-             every line : regex ^WORLD!$
+             every line : matches ^WORLD!$
     
     contents transformed-output.txt
              num-lines == 1
@@ -165,7 +165,7 @@ so the transformation needs to be stored in a new file:
 
 In the example above, the special file `stdout` is transformed.
 It is located in the special "result" directory, which is
-referenced using the option `--rel-result` - the path is
+referenced using the option `-rel-result` - the path is
 relative the "result" directory.
 
 
@@ -187,8 +187,8 @@ more readable, you may define a "symbol" for it:
 
     def string-transformer MY_TRANSFORMER = TO_UPPER_CASE | replace '^HELLO, ' ''
 
-    stdout --transformed-by MY_TRANSFORMER
-           every line : regex ^WORLD!$
+    stdout -transformed-by MY_TRANSFORMER
+           every line : matches ^WORLD!$
 
 
 The same can be done with "line matchers":
@@ -202,9 +202,9 @@ The same can be done with "line matchers":
 
     def string-transformer MY_TRANSFORMER  = TO_UPPER_CASE | replace '^HELLO, ' ''
 
-    def line-matcher       MY_LINE_MATCHER = regex ^WORLD!$
+    def line-matcher       MY_LINE_MATCHER = matches ^WORLD!$
 
-    stdout --transformed-by MY_TRANSFORMER
+    stdout -transformed-by MY_TRANSFORMER
            every line : MY_LINE_MATCHER
 
 
@@ -220,19 +220,19 @@ be declared if the action to check appears at the beginning of the file.
 
 
     hello-world -o output.txt
-
-    [assert]
-
-    contents output.txt
-             --transformed-by MY_TRANSFORMER
-             every line : MY_LINE_MATCHER
-
-    stderr empty
-
+    
     [before-assert]
-
+    
     def string-transformer MY_TRANSFORMER  = TO_UPPER_CASE | replace '^HELLO, ' ''
-
-    def line-matcher       MY_LINE_MATCHER = regex ^WORLD!$
+    
+    def line-matcher       MY_LINE_MATCHER = matches ^WORLD!$
+    
+    [assert]
+    
+    contents output.txt
+             -transformed-by MY_TRANSFORMER
+             every line : MY_LINE_MATCHER
+    
+    stderr empty
 
 

@@ -112,7 +112,7 @@ stdout, stderr and exit code.
 
     [assert]
 
-    stdout any line : regex Hello
+    stdout any line : matches Hello
 
 Then:
 
