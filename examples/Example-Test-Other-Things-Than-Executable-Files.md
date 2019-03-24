@@ -71,7 +71,7 @@ For example, if the following test case is located in a file
 
     [assert]
     
-    exists -file -rel-act-home null-actor-example.case
+    exists -rel-act-home null-actor-example.case : type file
 
 
 `act-home` can be set to a different directory if that is more convenient.
@@ -83,4 +83,4 @@ For example, if the following test case is located in a file
     
     [assert]
     
-    exists -file -rel-act-home passwd
+    exists -rel-act-home passwd : type file

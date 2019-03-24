@@ -127,9 +127,9 @@ The following case gives some clues:
     Some contents.
     EOF
 
-    exists -file empty-file.txt
+    exists empty-file.txt : type file
 
-    exists -dir new-directory
+    exists new-directory  : type dir
 
 
 Existing files can be copied into the temporary sandbox directory:
@@ -219,13 +219,13 @@ The current directory can be changed using the `cd` instruction:
     in-execution-dir.txt
     EOF
     
-    exists -file in-execution-dir.txt
+    exists in-execution-dir.txt : type file
     
     cd ..
     
-    exists -file in-root-dir.txt
+    exists in-root-dir.txt : type file
     
-    exists -file execution-dir/in-execution-dir.txt
+    exists execution-dir/in-execution-dir.txt : type file
 
 
 # Custom behaviour

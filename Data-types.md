@@ -192,7 +192,7 @@ A path value may also, of course, be defined in terms of other path values:
 The path values above does not need to be be defined using `def`
 to be used. They may appear anywhere a path value is expected:
 
-    exists -file @[MY_DIR]@/@[MY_FILE_2]@
+    exists @[MY_DIR]@/@[MY_FILE_2]@ : type file
 
 
 ## Special syntax for references to path symbols
@@ -202,7 +202,7 @@ There is a special relativity option for symbols: -rel _SYMBOL_
 
 This is an equivalent way to write the example with `exists` above:
 
-    exists -file -rel MY_DIR @[MY_FILE_2]@
+    exists -rel MY_DIR @[MY_FILE_2]@ : type file
 
 It can also be used by `def`:
 

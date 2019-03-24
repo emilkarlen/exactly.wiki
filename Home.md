@@ -263,7 +263,7 @@ it just displays some of Exactly's functionality.)
              equals
              -file expected-content.txt
     
-    exists -dir actual-file
+    exists actual-file : type file
     
     dir-contents sql-dir -selection ( ! name *.sql ) empty
     

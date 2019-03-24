@@ -97,7 +97,7 @@ check that the expected file has been created:
     
     [assert]
     
-    exists -file output.txt
+    exists output.txt : type file
     
     contents output.txt
              every line : matches 'Hello'
