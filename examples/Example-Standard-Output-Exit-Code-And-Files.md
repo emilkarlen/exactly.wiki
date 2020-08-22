@@ -113,7 +113,7 @@ transformed before you can apply your assertion:
 
     [assert]
 
-    stdout -transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+    stdout -transformed-by ( TO_UPPER_CASE | replace '^HELLO, ' '' )
            every line : matches ^WORLD!$
 
 
@@ -128,7 +128,7 @@ So both of the following assertions on stdout will pass:
 
     [assert]
 
-    stdout -transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+    stdout -transformed-by ( TO_UPPER_CASE | replace '^HELLO, ' '' )
            every line : matches ^WORLD!$
 
     stdout equals <<EOF
@@ -152,7 +152,7 @@ so the transformation needs to be stored in a new file:
     
     file transformed-output.txt = -file
                                   -rel-result stdout
-                                  -transformed-by TO_UPPER_CASE | replace '^HELLO, ' ''
+                                  -transformed-by ( TO_UPPER_CASE | replace '^HELLO, ' '' )
     
     [assert]
     
