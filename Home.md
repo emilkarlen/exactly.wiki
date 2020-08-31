@@ -78,7 +78,7 @@ Exactly supports individual test cases and test suites.
 
 Exactly has a built in help system.
 
-Exactly has a [Reference manual](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html).
+Exactly has a [Reference manual](https://emilkarlen.github.io/exactly/version/latest/reference-manual.html).
 
 Exactly is a Python 3 program, with no dependencies on external libraries.
 

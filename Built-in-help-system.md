@@ -9,7 +9,7 @@ Exactly has built in help for all phases, instructions, concepts etc.
 
 `exactly help INSTRUCTION` describes the instruction with name INSTRUCTION.
 
-`exactly help htmldoc` outputs [html](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/emilkarlen/exactly/Reference.html)
+`exactly help htmldoc` outputs [html](https://emilkarlen.github.io/exactly/version/latest/reference-manual.html)
 that is an introduction and reference to the program, that includes all built in help.
 
 Here is the output from `exactly help help` (version 0.8):
