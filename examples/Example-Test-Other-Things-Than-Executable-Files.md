@@ -37,7 +37,7 @@ The interpreter may be a file located on the PATH:
 
     [conf]
     
-    actor = -file python
+    actor = -file % python
     
     [act]
     
