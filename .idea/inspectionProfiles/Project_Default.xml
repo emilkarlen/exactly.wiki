@@ -1,0 +1,12 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyUnresolvedReferencesInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredIdentifiers">
+        <list>
+          <option value="exactly_lib_test.test_case_utils.string_models.test_resources.model_checker.valueAssertion" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
