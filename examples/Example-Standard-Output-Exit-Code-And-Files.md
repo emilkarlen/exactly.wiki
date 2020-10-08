@@ -113,7 +113,7 @@ transformed before you can apply your assertion:
 
     [assert]
 
-    stdout -transformed-by ( to-upper-case | replace '^HELLO, ' '' )
+    stdout -transformed-by ( char-case -to-upper | replace '^HELLO, ' '' )
            every line : contents matches ^WORLD!$
 
 
@@ -128,7 +128,7 @@ So both of the following assertions on stdout will pass:
 
     [assert]
 
-    stdout -transformed-by ( to-upper-case | replace '^HELLO, ' '' )
+    stdout -transformed-by ( char-case -to-upper | replace '^HELLO, ' '' )
            every line : contents matches ^WORLD!$
 
     stdout equals <<EOF
@@ -152,7 +152,7 @@ so the transformation needs to be stored in a new file:
     
     file transformed-output.txt = -file
                                   -rel-result stdout
-                                  -transformed-by ( to-upper-case | replace '^HELLO, ' '' )
+                                  -transformed-by ( char-case -to-upper | replace '^HELLO, ' '' )
     
     [assert]
     
@@ -185,7 +185,7 @@ more readable, you may define a "symbol" for it:
 
     [assert]
 
-    def string-transformer MY_TRANSFORMER = to-upper-case | replace '^HELLO, ' ''
+    def string-transformer MY_TRANSFORMER = char-case -to-upper | replace '^HELLO, ' ''
 
     stdout -transformed-by MY_TRANSFORMER
            every line : contents matches ^WORLD!$
@@ -200,7 +200,7 @@ The same can be done with "line matchers":
 
     [assert]
 
-    def string-transformer MY_TRANSFORMER  = to-upper-case | replace '^HELLO, ' ''
+    def string-transformer MY_TRANSFORMER  = char-case -to-upper | replace '^HELLO, ' ''
 
     def line-matcher       MY_LINE_MATCHER = contents matches ^WORLD!$
 
@@ -223,7 +223,7 @@ be declared if the action to check appears at the beginning of the file.
     
     [before-assert]
     
-    def string-transformer MY_TRANSFORMER  = to-upper-case | replace '^HELLO, ' ''
+    def string-transformer MY_TRANSFORMER  = char-case -to-upper | replace '^HELLO, ' ''
     
     def line-matcher       MY_LINE_MATCHER = contents matches ^WORLD!$
     
