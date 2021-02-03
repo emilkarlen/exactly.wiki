@@ -84,7 +84,7 @@ This version of `hello-word` has an option for storing the output in a file:
     contents output.txt
              every line : contents matches 'Hello'
     
-    stderr empty
+    stderr is-empty
 
 
 It might be a good idea to explicitly
@@ -233,6 +233,6 @@ be declared if the action to check appears at the beginning of the file.
              -transformed-by MY_TRANSFORMER
              every line : MY_LINE_MATCHER
     
-    stderr empty
+    stderr is-empty
 
 

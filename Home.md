@@ -252,11 +252,11 @@ it just displays some of Exactly's functionality.)
     This is the expected output from the-system-under-test
     EOF
     
-    stderr empty
+    stderr is-empty
     
-    contents a-file.txt empty
+    contents a-file.txt is-empty
     
-    contents a-second-file.txt ! empty
+    contents a-second-file.txt ! is-empty
     
     contents another-file.txt
              -transformed-by REPLACE_TEST_CASE_DIRS
@@ -265,7 +265,7 @@ it just displays some of Exactly's functionality.)
     
     exists actual-file : type file
     
-    dir-contents sql-dir -selection ( ! name *.sql ) empty
+    dir-contents sql-dir -selection ( ! name *.sql ) is-empty
     
     cd this-dir-is-where-we-should-be-for-the-following-assertions
     
