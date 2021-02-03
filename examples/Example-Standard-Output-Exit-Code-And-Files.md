@@ -32,7 +32,7 @@ Maybe you prefer to have the expected output in a separate file:
 
     [assert]
 
-    stdout equals -file hello-world-output.txt
+    stdout equals -contents-of hello-world-output.txt
 
     exit-code == 0
 
@@ -140,7 +140,7 @@ If you need to do multiple assertions on some transformation of a file,
 it might be convenient to store the result of the transformation and
 then do the assertions on the stored result.
 
-Exactly does not has a concept of variables (unfortunately),
+Exactly does not have a concept of variables (unfortunately),
 so the transformation needs to be stored in a new file:
 
 
@@ -150,7 +150,7 @@ so the transformation needs to be stored in a new file:
     
     [before-assert]
     
-    file transformed-output.txt = -file
+    file transformed-output.txt = -contents-of
                                   -rel-result stdout
                                   -transformed-by ( char-case -to-upper | replace '^HELLO, ' '' )
     
