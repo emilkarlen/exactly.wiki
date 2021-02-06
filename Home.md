@@ -254,11 +254,11 @@ it just displays some of Exactly's functionality.)
     
     stderr is-empty
     
-    contents a-file.txt is-empty
+    contents a-file.txt : is-empty
     
-    contents a-second-file.txt ! is-empty
+    contents a-second-file.txt : ! is-empty
     
-    contents another-file.txt
+    contents another-file.txt :
              -transformed-by REPLACE_TEST_CASE_DIRS
              equals
              -file expected-content.txt

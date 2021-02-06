@@ -35,7 +35,7 @@ Just like ordinary variables and constants in a programming language.
     
     [assert]
     
-    contents @[MY_FILE]@ equals
+    contents @[MY_FILE]@ : equals
     <<EOF
     a @[GOOD]@ 1st line
     EOF
@@ -185,14 +185,14 @@ since all context where such values are used are unambiguous:
 
     ...
     
-    contents     my-output-file.txt
+    contents     my-output-file.txt :
                  any line : MY_LINE_MATCHER
     
     dir-contents my-output-dir
                  -selection MY_FILE_MATCHER
                  num-files == 1
     
-    contents     my-output-file.txt
+    contents     my-output-file.txt :
                  -transformed-by MY_STRING_TRANSFORMER
                  num-lines == 2
     

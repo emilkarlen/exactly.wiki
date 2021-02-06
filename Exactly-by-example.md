@@ -123,7 +123,7 @@ The following case gives some clues:
     non-empty-file.txt
     EOF
 
-    contents non-empty-file.txt equals <<EOF
+    contents non-empty-file.txt : equals <<EOF
     Some contents.
     EOF
 
@@ -314,7 +314,7 @@ But there might be a problem with certain preparations depending on some asserti
     
     [assert]
     
-    contents sorted-output.txt equals <<EOF
+    contents sorted-output.txt : equals <<EOF
     1st line
     2nd line
     EOF

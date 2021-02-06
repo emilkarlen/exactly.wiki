@@ -43,7 +43,7 @@ it's output to a given file, will not pollute any existing directory:
     
     [assert]
     
-    contents output.txt equals <<EOF
+    contents output.txt : equals <<EOF
     Hello, World!
     EOF
 
@@ -134,7 +134,7 @@ Here, the [setup] phase creates a file with contents that should be modified by 
     
     [assert]
     
-    contents file-to-modify.txt
+    contents file-to-modify.txt :
              equals
     <<EOF
     A B

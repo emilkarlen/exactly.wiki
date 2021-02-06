@@ -81,7 +81,7 @@ This version of `hello-word` has an option for storing the output in a file:
     
     [assert]
     
-    contents output.txt
+    contents output.txt :
              every line : contents matches 'Hello'
     
     stderr is-empty
@@ -99,7 +99,7 @@ check that the expected file has been created:
     
     exists output.txt : type file
     
-    contents output.txt
+    contents output.txt :
              every line : contents matches 'Hello'
 
 
@@ -156,10 +156,10 @@ so the transformation needs to be stored in a new file:
     
     [assert]
     
-    contents transformed-output.txt
+    contents transformed-output.txt :
              every line : contents matches ^WORLD!$
     
-    contents transformed-output.txt
+    contents transformed-output.txt :
              num-lines == 1
 
 
@@ -229,7 +229,7 @@ be declared if the action to check appears at the beginning of the file.
     
     [assert]
     
-    contents output.txt
+    contents output.txt :
              -transformed-by MY_TRANSFORMER
              every line : MY_LINE_MATCHER
     
