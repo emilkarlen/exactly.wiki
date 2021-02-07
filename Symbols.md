@@ -163,7 +163,7 @@ The "relativity" option `-rel` takes a plain symbol name as argument:
     
     ...
     
-    stdout equals -file
+    stdout equals -contents-of
            -rel DIR_WITH_FILES_FOR_EXPECTED_CONTENTS stdout.txt
 
 
@@ -188,7 +188,7 @@ since all context where such values are used are unambiguous:
     contents     my-output-file.txt :
                  any line : MY_LINE_MATCHER
     
-    dir-contents my-output-dir
+    dir-contents my-output-dir :
                  -selection MY_FILE_MATCHER
                  num-files == 1
     

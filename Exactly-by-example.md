@@ -29,7 +29,7 @@ You want to test a program, `addressbook`, that is expected to read from stdin:
 
     [setup]
 
-    stdin = -file my-test-address-book.txt
+    stdin = -contents-of my-test-address-book.txt
 
     [act]
 

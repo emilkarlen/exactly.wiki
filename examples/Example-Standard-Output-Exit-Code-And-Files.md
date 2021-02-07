@@ -54,7 +54,7 @@ Maybe you are not interested in the whole output, but just that it contains the 
 
     [assert]
 
-    stdout any line : regex 'Hello'
+    stdout any line : contents ~ 'Hello'
 
 
 The output should also satisfy the stronger assertion that _every_

@@ -12,19 +12,18 @@ as found in most programming languages.
 # line-matcher
 
 
-A line-matcher matches a sequence of text characters with no new line character
-except for the last character, that may be a new line:
+A line-matcher matches a line, with line number and text contents:
 
 
-    contents actual-file.txt : any line : regex ^OK$
+    contents actual-file.txt : any line : ( line-num < 10 && contents ~ ^OK$ )
 
     
-`regex ^OK$` is a line-matcher used by this variant of the "contents" instruction.
+`~ ^OK$` is a string-matcher applied on the line text contents.
 
 A line-matcher may be assigned to a symbol,
 so that the code above becomes:
 
-    def line-matcher IS_OK_LINE = regex ^OK$
+    def line-matcher IS_OK_LINE = contents ~ ^OK$
     
     contents actual-file.txt : any line : IS_OK_LINE
 
@@ -36,14 +35,14 @@ Line-matchers may be combined and negated using logic operators
   - `!` (not)
 
 
-    contents actual-file.txt : any line : regex ^OK$ || regex ^ERROR$
+    contents actual-file.txt : any line : ( matches ^OK$ || matches ^ERROR$ )
 
 
 Using symbols may improve readability:
 
 
-    def line-matcher IS_OK_LINE     = regex ^OK$
-    def line-matcher IS_ERROR_LINE  = regex ^ERROR$
+    def line-matcher IS_OK_LINE     = matches ^OK$
+    def line-matcher IS_ERROR_LINE  = matches ^ERROR$
     def line-matcher IS_RESULT_LINE = IS_OK_LINE || IS_ERROR_LINE
     
     contents actual-file.txt : any line : IS_RESULT_LINE
@@ -55,7 +54,7 @@ Using symbols may improve readability:
 A file-matcher matches a file:
 
 
-    dir-contents actual-dir  -selection name '*.out'  num-files == 1
+    dir-contents actual-dir : -selection name '*.out'  num-files == 1
 
     
 `name '*.out'` is a file-matcher used by this variant of the "dir-contents" instruction.
@@ -65,7 +64,7 @@ so that the code above becomes:
 
     def file-matcher IS_OUT_FILE = name '*.out'
     
-    dir-contents actual-dir  -selection IS_OUT_FILE  num-files == 1
+    dir-contents actual-dir : -selection IS_OUT_FILE  num-files == 1
 
 
 file-matchers may be combined and negated using logic operators
@@ -77,7 +76,7 @@ file-matchers may be combined and negated using logic operators
 This, together with the `type` matcher may improve the assertion:
 
 
-    dir-contents actual-dir  -selection type file && name '*.out'  num-files == 1
+    dir-contents actual-dir : -selection ( type file && suffix .out )  num-files == 1
 
 
 Using symbols may improve readability:
@@ -87,7 +86,7 @@ Using symbols may improve readability:
     def file-matcher IS_OUT_FILE_NAME = name '*.out'
     def file-matcher IS_OUT_FILE      = IS_REGULAR_FILE && IS_OUT_FILE_NAME
     
-    dir-contents actual-dir  -selection IS_OUT_FILE  num-files == 1
+    dir-contents actual-dir : -selection IS_OUT_FILE  num-files == 1
 
 
 # string-transformer
@@ -101,7 +100,7 @@ The file that the transformer is applied to is not modified.
 
 
     contents actual-file.txt :
-             -transformed-by select ( regex ^OK$ || regex ^ERROR$ )
+             -transformed-by filter ( contents ~ ^OK$ || contents ~ ^ERROR$ )
              num-lines == 1
 
 
@@ -109,22 +108,22 @@ A string-transformer may be assigned to a symbol,
 so that the code above becomes:
 
 
-    def string-transformer SELECT_RESULT_LINES = select regex ^OK$ || regex ^ERROR$
+    def string-transformer SELECT_RESULT_LINES = filter ( matches ^OK$ || matches ^ERROR$ )
     
     contents actual-file.txt :
              -transformed-by SELECT_RESULT_LINES
              num-lines == 1
 
 
-The "select" transformer uses line-matchers to select lines.
+The "filter" transformer uses line-matchers to select lines.
 So symbols may again be used to improve readability:
 
 
-    def line-matcher     IS_OK_LINE            = regex ^OK$
-    def line-matcher     IS_ERROR_LINE         = regex ^ERROR$
+    def line-matcher     IS_OK_LINE            = contents ~ ^OK$
+    def line-matcher     IS_ERROR_LINE         = contents ~ ^ERROR$
     def line-matcher     IS_RESULT_LINE        = IS_OK_LINE || IS_ERROR_LINE
 
-    def string-transformer SELECT_RESULT_LINES = select IS_RESULT_LINE
+    def string-transformer SELECT_RESULT_LINES = filter IS_RESULT_LINE
     
     contents actual-file.txt :
              -transformed-by SELECT_RESULT_LINES
@@ -135,11 +134,11 @@ With the definitions above, we can add an assertion on the lines
 that are not result lines:
 
     contents actual-file.txt :
-             -transformed-by select IS_RESULT_LINE
+             -transformed-by filter IS_RESULT_LINE
              num-lines == 1
 
     contents actual-file.txt :
-             -transformed-by select ! IS_RESULT_LINE
+             -transformed-by filter ! IS_RESULT_LINE
              num-lines > 0
 
 
@@ -147,7 +146,7 @@ lines-transformers may be combined using sequencing/composition
 in the same way as shell pipes:
 
 
-    def string-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
+    def string-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | filter contents ~ TIMESTAMP
 
     contents actual-file.txt :
              -transformed-by TIMESTAMP_LINES
@@ -163,9 +162,9 @@ in the same way as shell pipes:
 The "file" instruction can create a file that is a transformed variant
 of an existing file:
 
-    def string-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | select regex TIMESTAMP
+    def string-transformer TIMESTAMP_LINES = replace '..:..' TIMESTAMP | filter contents ~ TIMESTAMP
 
-    file expected-timestamps-in-stdout.txt = -file -rel-result stdout
+    file expected-timestamps-in-stdout.txt = -contents-of -rel-result stdout
                                              -transformed-by TIMESTAMP_LINES
     
     contents expected-timestamps-in-stdout.txt : equals <<EOF
