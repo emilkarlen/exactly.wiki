@@ -185,7 +185,7 @@ more readable, you may define a "symbol" for it:
 
     [assert]
 
-    def string-transformer MY_TRANSFORMER = char-case -to-upper | replace '^HELLO, ' ''
+    def text-transformer MY_TRANSFORMER = char-case -to-upper | replace '^HELLO, ' ''
 
     stdout -transformed-by MY_TRANSFORMER
            every line : contents matches ^WORLD!$
@@ -200,9 +200,9 @@ The same can be done with "line matchers":
 
     [assert]
 
-    def string-transformer MY_TRANSFORMER  = char-case -to-upper | replace '^HELLO, ' ''
+    def text-transformer MY_TRANSFORMER  = char-case -to-upper | replace '^HELLO, ' ''
 
-    def line-matcher       MY_LINE_MATCHER = contents matches ^WORLD!$
+    def line-matcher     MY_LINE_MATCHER = contents matches ^WORLD!$
 
     stdout -transformed-by MY_TRANSFORMER
            every line : MY_LINE_MATCHER
@@ -223,9 +223,9 @@ be declared if the action to check appears at the beginning of the file.
     
     [before-assert]
     
-    def string-transformer MY_TRANSFORMER  = char-case -to-upper | replace '^HELLO, ' ''
+    def text-transformer MY_TRANSFORMER  = char-case -to-upper | replace '^HELLO, ' ''
     
-    def line-matcher       MY_LINE_MATCHER = contents matches ^WORLD!$
+    def line-matcher     MY_LINE_MATCHER = contents matches ^WORLD!$
     
     [assert]
     
